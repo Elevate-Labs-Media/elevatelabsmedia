@@ -105,8 +105,8 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
       >
         <CustomCursor />
-        <LenisScroll>{children}</LenisScroll>
         <Navigation />
+        <LenisScroll>{children}</LenisScroll>
         <WhatsAppButton />
       </body>
     </html>

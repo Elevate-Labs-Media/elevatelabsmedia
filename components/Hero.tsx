@@ -5,9 +5,8 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { TextPlugin } from "gsap/TextPlugin";
 
-gsap.registerPlugin(useGSAP, TextPlugin);
+gsap.registerPlugin(useGSAP);
 
 const Hero = () => {
   const container = useRef<HTMLElement>(null);
@@ -20,13 +19,6 @@ const Hero = () => {
           start: "top 80%",
           toggleActions: "play none play reset",
         },
-      });
-
-      // Text scramble for tagline
-      tl.to(".hero-tagline", {
-        text: "Precision Marketing & Creative Excellence",
-        duration: 1.5,
-        ease: "none",
       });
 
       // Split text reveal for title
@@ -75,12 +67,9 @@ const Hero = () => {
   return (
     <section
       ref={container}
-      className="relative h-screen flex flex-col items-center justify-center text-center overflow-hidden z-10 px-4"
+      className="relative h-screen flex flex-col items-center justify-center text-center overflow-hidden z-10 px-6 md:px-12"
     >
       <div className="mb-6">
-        <div className="inline-block px-4 py-1.5 mb-6 text-xs font-mono text-primary border border-primary/30 rounded-full bg-accent/10 backdrop-blur-sm tracking-wider min-h-[30px]">
-          <span className="hero-tagline"></span>
-        </div>
         <h1 className="hero-title text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter leading-[0.9] mb-6 flex flex-col items-center">
           <div className="overflow-hidden">
             <span className="hero-title-word inline-block">BEYOND DIGITAL</span>
@@ -91,7 +80,7 @@ const Hero = () => {
             </span>
           </div>
         </h1>
-        <p className="hero-desc text-lg md:text-xl text-gray-400 max-w-3xl mx-auto mb-10 px-4 leading-relaxed">
+        <p className="hero-desc text-base md:text-lg lg:text-xl text-gray-400 max-w-3xl mx-auto mb-10 px-4 leading-relaxed">
           Transforming brands through immersive storytelling and high-impact
           brand activations. Your premier partner for experiential events and
           creative excellence.

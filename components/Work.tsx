@@ -55,6 +55,7 @@ const ImageModal = ({
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
     // Lock scroll
     document.body.style.overflow = "hidden";
@@ -199,7 +200,7 @@ const Work = () => {
       ref={targetRef}
       className="relative w-full overflow-hidden py-12 md:py-20 scroll-mt-24"
     >
-      <div className="max-w-7xl mx-auto px-4 md:px-10 mb-12 md:mb-16 text-center">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 mb-12 md:mb-16 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -210,7 +211,7 @@ const Work = () => {
             Projects? <br />
             <span className="text-primary">Our Work.</span>
           </h2>
-          <p className="text-lg md:text-2xl text-gray-400 max-w-3xl leading-relaxed mx-auto mt-6">
+          <p className="text-base md:text-xl lg:text-2xl text-gray-400 max-w-3xl leading-relaxed mx-auto mt-6">
             A showcase of our high-performance digital marketing campaigns,
             cinematic brand stories, and data-driven success in the UAE.
           </p>
@@ -249,7 +250,7 @@ const Work = () => {
           >
             <motion.div
               ref={gridRef}
-              className="grid auto-cols-[16rem] md:auto-cols-[22rem] grid-flow-col gap-4 md:gap-8 px-4 md:px-10"
+              className="grid auto-cols-[16rem] md:auto-cols-[22rem] grid-flow-col gap-4 md:gap-8 px-6 md:px-12"
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"

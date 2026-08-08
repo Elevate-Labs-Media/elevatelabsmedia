@@ -61,7 +61,7 @@ export default function TermsOfService() {
                 website.
               </li>
               <li>
-                Transmit any harmful code or interfere with the website's
+                Transmit any harmful code or interfere with the website&apos;s
                 performance.
               </li>
               <li>

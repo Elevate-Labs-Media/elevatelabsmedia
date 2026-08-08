@@ -27,14 +27,14 @@ export default function About() {
 
   return (
     <section
-      className="py-16 md:py-28 px-4 scroll-mt-24"
+      className="py-16 md:py-28 px-6 md:px-12 scroll-mt-24"
       id="about"
       ref={heroRef}
     >
-      <div className="max-w-7xl px-6 md:px-12 mx-auto">
+      <div className="max-w-7xl mx-auto w-full">
         <div className="relative mb-16">
           {/* Header with social icons */}
-          <div className="flex justify-between items-center mb-12 w-[85%] absolute lg:top-4 md:top-0 sm:-top-2 -top-3 z-10">
+          <div className="flex justify-between items-center mb-8 w-full z-10">
             <div className="flex items-center gap-2 text-xl">
               <span className="text-primary animate-spin">✱</span>
               <span className="text-sm font-semibold tracking-wider text-gray-400 uppercase">
@@ -144,7 +144,7 @@ export default function About() {
               <span className="text-primary">Our Passion.</span>
             </motion.h2>
 
-            <div className="space-y-4 text-gray-300 text-lg leading-normal w-full">
+            <div className="space-y-4 text-gray-300 text-base md:text-lg leading-relaxed w-full">
               <motion.p
                 initial="hidden"
                 whileInView="visible"
@@ -226,7 +226,7 @@ export default function About() {
               <Target className="text-primary" size={24} />
             </div>
             <h3 className="text-2xl font-bold text-white mb-4">Our Mission</h3>
-            <p className="text-gray-400 leading-normal text-left">
+            <p className="text-gray-400 text-sm md:text-base leading-relaxed text-left">
               Our mission is to empower businesses by transforming their ideas
               and vision into compelling digital and visual experiences. Through
               strategic creativity and innovative marketing solutions, we help
@@ -246,7 +246,7 @@ export default function About() {
               <Eye className="text-primary" size={24} />
             </div>
             <h3 className="text-2xl font-bold text-white mb-4">Our Vision</h3>
-            <p className="text-gray-400 leading-normal text-left">
+            <p className="text-gray-400 text-sm md:text-base leading-relaxed text-left">
               Our vision is to become a leading creative and marketing agency
               recognized for innovation, reliability, and excellence in
               advertising, branding, and multimedia production. We aim to set

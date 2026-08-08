@@ -143,7 +143,7 @@ export default function PrivacyPolicy() {
             <p className="leading-relaxed">
               We may update this Privacy Policy from time to time to reflect
               changes in our practices or for legal and regulatory reasons. Any
-              changes will be posted on this page with an updated "Last Updated"
+              changes will be posted on this page with an updated &quot;Last Updated&quot;
               date.
             </p>
           </section>

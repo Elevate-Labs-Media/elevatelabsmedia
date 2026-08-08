@@ -27,7 +27,7 @@ const Blog = () => {
   return (
     <section
       id="blog"
-      className="py-12 md:py-20 px-4 md:px-10 min-h-[60vh] scroll-mt-24"
+      className="py-12 md:py-20 px-6 md:px-12 min-h-[60vh] scroll-mt-24"
     >
       <div className="max-w-6xl mx-auto">
         <motion.div
@@ -45,7 +45,7 @@ const Blog = () => {
               Insights? <br />
               <span className="text-primary italic">Our Journal.</span>
             </h2>
-            <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto">
+            <p className="text-base md:text-xl text-gray-400 max-w-2xl mx-auto">
               Insights from the <strong>best marketing agency in UAE</strong>.
               Exploring digital innovation and{" "}
               <strong>digital marketing Dubai</strong> strategies.

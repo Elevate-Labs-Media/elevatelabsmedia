@@ -33,7 +33,7 @@ const faqs = [
 
 const FAQ = () => {
   return (
-    <section id="faq" className="py-20 md:py-32 px-4 md:px-10 scroll-mt-12">
+    <section id="faq" className="py-20 md:py-32 px-6 md:px-12 scroll-mt-12">
       <div className="max-w-4xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30, filter: "blur(12px)" }}
@@ -49,7 +49,7 @@ const FAQ = () => {
             Curious? <br />
             <span className="text-primary italic">We&apos;ve got you.</span>
           </h2>
-          <p className="text-lg md:text-2xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base md:text-xl lg:text-2xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
             Everything you need to know about scaling your brand with the{" "}
             <strong>best marketing agency in UAE</strong>.
           </p>

@@ -69,13 +69,13 @@ const Navigation = () => {
               }
             }}
           >
-            <Image
+            <img
               src="/logo.png"
               alt="Elevate Labs Media Logo"
               width={180}
               height={60}
               className="w-auto h-12 lg:pl-10 object-contain"
-              priority
+              fetchPriority="high"
             />
           </Link>
           <button

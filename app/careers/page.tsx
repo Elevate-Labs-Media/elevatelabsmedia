@@ -315,12 +315,12 @@ const CareersPage = () => {
                 <span className="text-primary"> Elevate Labs</span>
               </motion.h2>
               <p className="text-lg md:text-xl text-gray-400 leading-relaxed italic">
-                "We believe that the best work happens when creativity,
-                technical precision, and passion collide. At Elevate Labs, we're
-                not just a team; we're a collective of storytellers and
-                strategists dedicated to redefining what's possible in the
+                &quot;We believe that the best work happens when creativity,
+                technical precision, and passion collide. At Elevate Labs, we&apos;re
+                not just a team; we&apos;re a collective of storytellers and
+                strategists dedicated to redefining what&apos;s possible in the
                 digital space. Our culture is built on trust, experimentation,
-                and a relentless pursuit of excellence."
+                and a relentless pursuit of excellence.&quot;
               </p>
             </motion.div>
           </div>
@@ -403,14 +403,14 @@ const CareersPage = () => {
                 variants={headingVariants}
                 className="text-xl md:text-2xl font-bold mb-4"
               >
-                Don't see a role that fits you?
+                Don&apos;t see a role that fits you?
               </motion.h3>
               <motion.p
                 variants={itemVariants}
                 className="text-gray-400 max-w-2xl mx-auto mb-8"
               >
-                We're always looking for talented creatives, marketers,
-                designers, and innovators. Send us your CV and we'll get in
+                We&apos;re always looking for talented creatives, marketers,
+                designers, and innovators. Send us your CV and we&apos;ll get in
                 touch when an opportunity arises.
               </motion.p>
               <a
@@ -489,7 +489,7 @@ const CareersPage = () => {
                 variants={itemVariants}
                 className="text-gray-400 mb-8 md:mb-10 max-w-xl mx-auto text-sm md:text-base"
               >
-                We're always excited to meet talented individuals. Send your CV
+                We&apos;re always excited to meet talented individuals. Send your CV
                 and a brief introduction to our team.
               </motion.p>
 
