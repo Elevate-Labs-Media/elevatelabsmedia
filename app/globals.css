@@ -4,10 +4,9 @@
   --color-background: #111111;
   --color-foreground: #ffffff;
   
-  --font-sans: var(--font-geist-sans), sans-serif;
-  --font-mono: var(--font-geist-mono), monospace;
-  --font-serif: var(--font-cormorant), serif;
-  --font-cursive: var(--font-great-vibes), cursive;
+  --font-sans: var(--font-poppins), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-poppins), "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-montserrat), "Helvetica Neue", Arial, sans-serif;
   
   /* Background Variants */
   --bg-dark-1: #111111;
@@ -29,12 +28,33 @@
   
   /* Animation Utilities */
   --animate-float: float 6s ease-in-out infinite;
+  --animate-scroll-cue: scroll-cue 2.2s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+  --animate-marquee: marquee 38s linear infinite;
   --animate-shimmer: shimmer 2s linear infinite;
 }
 
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-20px); }
+}
+
+@keyframes scroll-cue {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(260%); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @keyframes shimmer {

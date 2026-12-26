@@ -1,142 +1,171 @@
 "use client";
 
 import { useRef } from "react";
-import {
-  Globe,
-  PenTool,
-  Zap,
-  Monitor,
-  ShoppingCart,
-  Search,
-} from "lucide-react";
 import Link from "next/link";
+import { ArrowUpRight, Share2, Clapperboard, Code2, Search, Palette, Sparkles } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const services = [
+/** Ordered by real demand in the Abu Dhabi SME market, highest first. */
+const SERVICES = [
   {
-    icon: <Zap className="w-8 h-8" />,
-    title: "Brand Strategy",
+    no: "01",
+    icon: Share2,
+    title: "Social Media Marketing",
+    slug: "digital-marketing",
     description:
-      "Engineered brand identities that cut through the noise and build lasting market authority.",
+      "Daily presence that actually sells — content calendars, community management and paid social across Instagram, TikTok, LinkedIn and Facebook.",
+    tags: ["Content calendars", "Paid social", "Community", "Reels"],
   },
   {
-    icon: <Globe className="w-8 h-8" />,
-    title: "Performance Marketing",
+    no: "02",
+    icon: Sparkles,
+    title: "PPC & Google Ads",
+    slug: "digital-marketing",
     description:
-      "Hyper-targeted campaigns driven by deep analytics to maximize customer acquisition and ROI.",
+      "Paid search and performance campaigns built to bring in enquiries, with spend reviewed against results every month, not every quarter.",
+    tags: ["Google Ads", "Meta Ads", "Landing pages", "Tracking"],
   },
   {
-    icon: <PenTool className="w-8 h-8" />,
-    title: "Creative Content",
+    no: "03",
+    icon: Clapperboard,
+    title: "Content Production",
+    slug: "media-production",
     description:
-      "Visual storytelling that transforms passive viewers into loyal brand advocates.",
+      "Planned, shot and edited in our own studio. Photography, video, reels and campaign creative — without a single outside vendor.",
+    tags: ["Photography", "Video", "Editing", "Art direction"],
   },
   {
-    icon: <Monitor className="w-8 h-8" />,
-    title: "Visual Production",
-    description:
-      "Cinematic media production that brings your brand's vision to life with technical precision.",
-  },
-  {
-    icon: <ShoppingCart className="w-8 h-8" />,
+    no: "04",
+    icon: Code2,
     title: "Web & App Development",
+    slug: "e-commerce",
     description:
-      "Modern, high-performance digital solutions including websites, mobile applications, and e-commerce platforms.",
+      "Fast, modern websites and e-commerce built on current technology — not a recycled WordPress theme — and wired to generate leads around the clock.",
+    tags: ["Websites", "E-commerce", "Mobile apps", "Support"],
   },
   {
-    icon: <Search className="w-8 h-8" />,
-    title: "SEO Optimization",
+    no: "05",
+    icon: Search,
+    title: "SEO & AI Search",
+    slug: "seo-optimization",
     description:
-      "Comprehensive strategies to improve your search engine rankings.",
+      "Rank on Google and get cited by AI answer engines like ChatGPT. Technical SEO, local Abu Dhabi search and content built to be found.",
+    tags: ["Technical SEO", "Local SEO", "AI search (GEO)", "Content"],
+  },
+  {
+    no: "06",
+    icon: Palette,
+    title: "Branding & Strategy",
+    slug: "branding",
+    description:
+      "Positioning, identity and the marketing strategy underneath it — so every campaign that follows is pulling in the same direction.",
+    tags: ["Brand strategy", "Identity", "Rebranding", "Guidelines"],
   },
 ];
 
-const Services = () => {
+export default function Services() {
   const container = useRef<HTMLElement>(null);
 
   useGSAP(
     () => {
-      // Header animation
-      gsap.fromTo(
-        ".services-header",
-        { autoAlpha: 0, y: 40 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: container.current,
-            start: "top 80%",
+      gsap.utils.toArray<HTMLElement>(".service-card").forEach((card, i) => {
+        gsap.fromTo(
+          card,
+          { y: 48, autoAlpha: 0 },
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.8,
+            delay: (i % 3) * 0.07,
+            ease: "power3.out",
+            scrollTrigger: { trigger: card, start: "top 88%" },
           },
-        },
-      );
-
-      // Cards staggered animation
-      gsap.fromTo(
-        ".service-card",
-        { autoAlpha: 0, y: 50 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          stagger: 0.15,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: container.current,
-            start: "top 70%",
-          },
-        },
-      );
+        );
+      });
     },
-    { scope: container, dependencies: [] },
+    { scope: container },
   );
 
   return (
     <section
-      id="services"
       ref={container}
-      className="py-12 md:py-20 px-6 md:px-12 services-section scroll-mt-24"
+      className="relative w-full bg-[#1a1a1a] px-6 py-24 md:px-10 lg:py-32"
     >
-      <div className="max-w-5xl mx-auto">
-        <div className="mb-12 md:mb-16 text-center services-header">
-          <h2 className="text-2.5xl sm:text-3.5xl md:text-5xl lg:text-6xl font-medium mb-6 tracking-tighter leading-[1.1] uppercase">
-            Expertise? <br />
-            <span className="text-primary font-normal">Our Services.</span>
-          </h2>
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <p className="mb-4 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gray-500">
+              <span className="h-px w-8 bg-primary/70" />
+              What we do
+            </p>
+            <h2 className="text-3xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+              One team for everything
+              <span className="text-primary"> your brand needs.</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-[15px] leading-relaxed text-gray-400">
+            Six disciplines, one studio in Abu Dhabi. Hire us for one of them or
+            hand us the whole thing.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {services.map((service, index) => (
-            <div
-              key={index}
-              className="service-card group p-8 rounded-3xl glass relative overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-primary/10"
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {SERVICES.map(({ no, icon: Icon, title, slug, description, tags }) => (
+            <Link
+              key={no}
+              href={`/${slug}`}
+              className="service-card group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08]
+                         bg-white/[0.02] p-7 transition-all duration-400
+                         hover:-translate-y-1 hover:border-primary/40 hover:bg-white/[0.045]
+                         focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              {/* Glossy Reflection Effect */}
-              <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent pointer-events-none" />
-              <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-20 -top-20 h-44 w-44 rounded-full bg-primary/0
+                           blur-3xl transition-all duration-500 group-hover:bg-primary/[0.18]"
+              />
 
-              <div className="relative z-10">
-                <div className="mb-6 text-primary group-hover:scale-110 transition-transform duration-300">
-                  {service.icon}
-                </div>
-                <h3 className="text-lg md:text-xl font-semibold mb-3 group-hover:text-primary transition-colors text-glow">
-                  {service.title}
-                </h3>
-                <p className="text-gray-400 group-hover:text-gray-300 transition-colors text-sm md:text-base leading-relaxed">
-                  {service.description}
-                </p>
+              <div className="relative mb-7 flex items-start justify-between">
+                <Icon
+                  className="h-7 w-7 text-primary transition-transform duration-400 group-hover:scale-110"
+                  strokeWidth={1.6}
+                />
+                <span className="font-mono text-[11px] tracking-[0.2em] text-gray-600">
+                  {no}
+                </span>
               </div>
-            </div>
+
+              <h3 className="relative text-lg font-bold leading-snug text-white sm:text-xl">
+                {title}
+              </h3>
+              <p className="relative mt-3 flex-1 text-[14.5px] leading-relaxed text-gray-400">
+                {description}
+              </p>
+
+              <div className="relative mt-6 flex flex-wrap gap-1.5">
+                {tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-white/[0.08] px-2.5 py-1 text-[11px] text-gray-500
+                               transition-colors duration-300 group-hover:border-primary/25 group-hover:text-gray-400"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <span className="relative mt-7 inline-flex items-center gap-1.5 text-[13px] font-semibold text-white">
+                Explore service
+                <ArrowUpRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </Link>
           ))}
         </div>
       </div>
     </section>
   );
-};
-
-export default Services;
+}

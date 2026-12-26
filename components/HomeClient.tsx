@@ -2,6 +2,9 @@
 
 import { useRef } from "react";
 import Hero from "@/components/Hero";
+import Marquee from "@/components/Marquee";
+import Process from "@/components/Process";
+import WhyUs from "@/components/WhyUs";
 import Services from "@/components/Services";
 import About from "@/components/About";
 import Footer from "@/components/Footer";
@@ -68,28 +71,44 @@ export default function HomeClient() {
   return (
     <main ref={container} className="relative min-h-screen bg-[#111111]">
       <div className="relative z-10">
-        <section id="hero" className="bg-dark-1">
+        {/* Full-bleed WebGL hero */}
+        <section id="hero">
           <Hero />
         </section>
-        <section className="bg-dark-2 gsap-section">
+
+        {/* Capability ticker */}
+        <Marquee />
+
+        <section id="services" className="bg-dark-2 gsap-section">
           <Services />
         </section>
-        <section className="bg-dark-1 gsap-section">
+
+        {/* Named, visible process — no competitor in Abu Dhabi publishes theirs */}
+        <Process />
+
+        <section id="work" className="bg-dark-1 gsap-section">
           <Work />
         </section>
-        <section className="bg-dark-1 gsap-section">
+
+        {/* The USPs, stated plainly */}
+        <WhyUs />
+
+        <section id="about" className="bg-dark-1 gsap-section">
           <About />
         </section>
-        <section className="bg-dark-2 gsap-section">
-          <FAQ />
-        </section>
-        <section className="bg-dark-1 gsap-section">
+
+        <section id="blog" className="bg-dark-2 gsap-section">
           <Blog />
         </section>
 
-        <section className="bg-dark-1 gsap-section">
+        <section id="faq" className="bg-dark-1 gsap-section">
+          <FAQ />
+        </section>
+
+        <section id="contact" className="bg-dark-1 gsap-section">
           <ContactSection />
         </section>
+
         <Footer />
       </div>
     </main>
