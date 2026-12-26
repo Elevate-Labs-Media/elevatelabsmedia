@@ -76,11 +76,11 @@ export const SERVICES = {
 
 export const NAV_LINKS = [
   { name: "Home", href: "/" },
-  { name: "Services", href: "/#services" },
-  { name: "Works", href: "/#work" },
-  { name: "About Us", href: "/#about" },
-  { name: "FAQ", href: "/#faq" },
-  { name: "Blogs", href: "/#blog" },
+  { name: "Services", href: "/services" },
+  { name: "Works", href: "/work" },
+  { name: "About Us", href: "/about" },
+  { name: "FAQ", href: "/faq" },
+  { name: "Blogs", href: "/blog" },
   { name: "Careers", href: "/careers" },
-  { name: "Contact Us", href: "/#contact" },
+  { name: "Contact Us", href: "/contact" },
 ];

@@ -13,7 +13,7 @@ const Footer = () => {
               Elevate Labs
             </h2>
             <p className="text-sm md:text-base mb-6 leading-relaxed group-hover:text-gray-300 transition-colors font-normal">
-              Lab in land for your rising brand.
+              Elevating brands beyond expectations.
             </p>
           </Link>
           <div className="flex gap-4">
