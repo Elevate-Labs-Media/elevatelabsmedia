@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import Footer from "@/components/Footer";
 
 export const metadata = {
   title: "Terms of Service | Elevate Labs Media",
@@ -133,6 +134,7 @@ export default function TermsOfService() {
           </section>
         </div>
       </div>
+      <Footer />
     </main>
   );
 }

@@ -1,21 +1,27 @@
+import type { Metadata } from "next";
 import Work from "@/components/Work";
-import { Metadata } from "next";
+import CTABand from "@/components/CTABand";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Our Work | Portfolio of Digital Excellence | Elevate Labs",
+  title: "Our Work | Campaigns, Content & Websites in Abu Dhabi",
   description:
-    "Explore our portfolio of successful projects spanning digital marketing, web development, and creative design.",
-  alternates: {
-    canonical: "/work",
-  },
+    "Selected work from Elevate Labs in Abu Dhabi — social campaigns, product and brand photography, video production, and websites built in-house.",
+  keywords: [
+    "marketing portfolio Abu Dhabi",
+    "creative work Abu Dhabi",
+    "advertising portfolio UAE",
+    "video production portfolio Abu Dhabi",
+  ],
+  alternates: { canonical: "/work" },
 };
 
-const WorkPage = () => {
+export default function WorkPage() {
   return (
-    <div className="min-h-screen pt-32">
+    <main className="min-h-screen bg-[#111111] pt-32">
       <Work />
-    </div>
+      <CTABand />
+      <Footer />
+    </main>
   );
-};
-
-export default WorkPage;
+}

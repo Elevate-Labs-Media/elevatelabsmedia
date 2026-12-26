@@ -1,21 +1,26 @@
+import type { Metadata } from "next";
 import FAQ from "@/components/FAQ";
-import { Metadata } from "next";
+import CTABand from "@/components/CTABand";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions | Elevate Labs",
+  title: "FAQ | Digital Marketing Agency in Abu Dhabi | Elevate Labs",
   description:
-    "Find answers to common questions about our digital marketing, web development, and branding services.",
-  alternates: {
-    canonical: "/faq",
-  },
+    "Answers to common questions about working with Elevate Labs — our 5-day free trial, in-house production, pricing approach and how projects run.",
+  keywords: [
+    "digital marketing agency FAQ Abu Dhabi",
+    "marketing agency questions UAE",
+    "Elevate Labs FAQ",
+  ],
+  alternates: { canonical: "/faq" },
 };
 
-const FAQPage = () => {
+export default function FAQPage() {
   return (
-    <div className="min-h-screen pt-32">
+    <main className="min-h-screen bg-[#111111] pt-32">
       <FAQ />
-    </div>
+      <CTABand />
+      <Footer />
+    </main>
   );
-};
-
-export default FAQPage;
+}

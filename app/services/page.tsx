@@ -8,22 +8,22 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Services | Digital Marketing, SEO & Media Production in Abu Dhabi",
   description:
-    "Social media marketing, Google Ads and PPC, content production, web and app development, SEO and AI search, branding and strategy — delivered in-house from Abu Dhabi.",
+    "Social media marketing, creative and video production, SEO and AI search, Google Ads and PPC, website development and custom business software — delivered in-house from Abu Dhabi.",
   keywords: [
-    "digital marketing services Abu Dhabi",
+    "digital marketing agency Abu Dhabi",
     "social media marketing Abu Dhabi",
-    "Google Ads agency Abu Dhabi",
-    "PPC agency UAE",
-    "SEO services Abu Dhabi",
-    "web development Abu Dhabi",
     "video production Abu Dhabi",
-    "branding agency Abu Dhabi",
+    "SEO agency Abu Dhabi",
+    "Google Ads agency Abu Dhabi",
+    "website development Abu Dhabi",
+    "custom software development Abu Dhabi",
+    "best digital marketing agency Abu Dhabi",
   ],
   alternates: { canonical: "/services" },
   openGraph: {
     title: "Services | Elevate Labs, Abu Dhabi",
     description:
-      "Six disciplines, one studio in Abu Dhabi. Social, paid search, content production, web, SEO and branding.",
+      "Six disciplines, one studio in Abu Dhabi. Social, video, SEO, Google Ads, websites and custom software.",
     url: "/services",
     type: "website",
   },

@@ -95,7 +95,7 @@ export default function Services() {
               </p>
 
               <div className="relative mt-6 flex flex-wrap gap-1.5">
-                {deliverables.slice(0, 3).map((d) => (
+                {deliverables.slice(0, 2).map((d) => (
                   <span
                     key={d.title}
                     className="rounded-full border border-white/[0.08] px-2.5 py-1 text-[11px] text-gray-500

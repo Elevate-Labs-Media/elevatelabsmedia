@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import Footer from "@/components/Footer";
 
 export const metadata = {
   title: "Privacy Policy | Elevate Labs Media",
@@ -158,6 +159,7 @@ export default function PrivacyPolicy() {
           </section>
         </div>
       </div>
+      <Footer />
     </main>
   );
 }

@@ -1,5 +1,6 @@
 import ContactSection from "@/components/ContactSection";
 import { Metadata } from "next";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Contact Us | Start Your Next Project with Elevate Labs",
@@ -14,6 +15,7 @@ const ContactPage = () => {
   return (
     <div className="min-h-screen pt-32">
       <ContactSection />
+      <Footer />
     </div>
   );
 };
