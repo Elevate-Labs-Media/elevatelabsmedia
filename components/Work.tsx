@@ -1,224 +1,199 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { cn } from "@/lib/utils";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
-import { createPortal } from "react-dom";
+import { useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, X } from "lucide-react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-// Defines the structure for each image item in the gallery
-type ImageItem = {
-  id: number | string;
-  url: string;
-  span: string; // Tailwind CSS grid span classes (e.g., "md:col-span-2")
+gsap.registerPlugin(ScrollTrigger);
+
+type Project = {
+  src: string;
+  title: string;
+  discipline: string;
+  span: string;
 };
 
-// Animation variants for the container to stagger children
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.08,
-    } as const,
-  },
-};
-
-// Animation variants for each gallery item
-const itemVariants = {
-  hidden: { opacity: 0, y: 30, scale: 0.95 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { type: "spring", stiffness: 100, damping: 15 } as const,
-  },
-};
-
-// Modal component for displaying the selected image with navigation
-const ImageModal = ({
-  items,
-  currentIndex,
-  onIndexChange,
-  onClose,
-}: {
-  items: ImageItem[];
-  currentIndex: number;
-  onIndexChange: (index: number) => void;
-  onClose: () => void;
-}) => {
-  const item = items[currentIndex];
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    // Lock scroll
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, []);
-
-  const handleNext = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    onIndexChange((currentIndex + 1) % items.length);
-  };
-
-  const handlePrev = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    onIndexChange((currentIndex - 1 + items.length) % items.length);
-  };
-
-  if (!mounted) return null;
-
-  return createPortal(
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 backdrop-blur-2xl px-4"
-      onClick={onClose}
-    >
-      {/* Modal Navigation Buttons */}
-      <div className="absolute inset-x-2 md:inset-x-8 top-1/2 -translate-y-1/2 flex justify-between z-[110] pointer-events-none">
-        <button
-          onClick={handlePrev}
-          className="p-2 md:p-4 rounded-full bg-white/10 border border-white/20 text-white backdrop-blur-md hover:bg-primary hover:text-black hover:scale-110 transition-all pointer-events-auto shadow-2xl"
-          aria-label="Previous image"
-        >
-          <ChevronLeft className="w-5 h-5 md:w-8 md:h-8" />
-        </button>
-        <button
-          onClick={handleNext}
-          className="p-2 md:p-4 rounded-full bg-white/10 border border-white/20 text-white backdrop-blur-md hover:bg-primary hover:text-black hover:scale-110 transition-all pointer-events-auto shadow-2xl"
-          aria-label="Next image"
-        >
-          <ChevronRight className="w-5 h-5 md:w-8 md:h-8" />
-        </button>
-      </div>
-
-      <motion.div
-        key={currentIndex}
-        initial={{ scale: 0.9, opacity: 0, scaleZ: 0.5 }}
-        animate={{ scale: 1, opacity: 1, scaleZ: 1 }}
-        exit={{ scale: 0.9, opacity: 0, scaleZ: 0.5 }}
-        transition={{ type: "spring", stiffness: 300, damping: 30 }}
-        className="relative max-w-6xl w-full flex flex-col items-center justify-center cursor-default"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="relative group">
-          <img
-            src={item.url}
-            alt="Work project"
-            className="h-auto max-h-[85vh] w-auto rounded-2xl object-contain shadow-[0_0_100px_rgba(0,0,0,0.8)] border border-white/10"
-          />
-        </div>
-      </motion.div>
-
-      <button
-        onClick={onClose}
-        className="absolute top-8 right-8 p-3 bg-white/10 hover:bg-red-500 text-white rounded-full transition-all backdrop-blur-md border border-white/20 z-[120] hover:rotate-90"
-        aria-label="Close image view"
-      >
-        <X size={28} />
-      </button>
-
-      {/* Counter */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 px-6 py-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white font-mono text-sm shadow-xl">
-        <span className="text-primary font-medium">{currentIndex + 1}</span> /{" "}
-        {items.length}
-      </div>
-    </motion.div>,
-    document.body,
-  );
-};
-
-const imageItems: ImageItem[] = [
-  { id: 1, url: "/images/work/premium-eyewear.png", span: "" },
-  { id: 2, url: "/images/work/i2.png", span: "" },
-  { id: 3, url: "/images/work/i3.png", span: "" },
-  { id: 4, url: "/images/work/k1.png", span: "md:col-span-2" },
-  { id: 5, url: "/images/work/aj4.png", span: "md:col-span-2" },
-  { id: 6, url: "/images/work/m1.png", span: "" },
-  { id: 7, url: "/images/work/m2.png", span: "" },
-  { id: 8, url: "/images/work/m3.png", span: "md:col-span-2" },
-  { id: 9, url: "/images/work/p1.png", span: "" },
-  { id: 10, url: "/images/work/p2.png", span: "" },
-  { id: 11, url: "/images/work/p3.png", span: "md:col-span-2" },
-  { id: 12, url: "/images/work/k2.png", span: "" },
-  { id: 13, url: "/images/work/v1.png", span: "md:col-span-2" },
+/** Curated so the grid reads as a composition, not a dump of files. */
+const PROJECTS: Project[] = [
+  { src: "/images/work/m2.png", title: "Seasonal campaign", discipline: "Social Media", span: "md:col-span-7" },
+  { src: "/images/work/a2.png", title: "Product launch", discipline: "Creative & Video", span: "md:col-span-5" },
+  { src: "/images/work/p1.png", title: "Retail promotion", discipline: "Google Ads", span: "md:col-span-5" },
+  { src: "/images/work/k1.png", title: "Brand identity rollout", discipline: "Website", span: "md:col-span-7" },
+  { src: "/images/work/i2.png", title: "Always-on content", discipline: "Social Media", span: "md:col-span-4" },
+  { src: "/images/work/brand-promotion-eyewear.png", title: "Premium eyewear", discipline: "Creative & Video", span: "md:col-span-4" },
+  { src: "/images/work/a3.png", title: "Lifestyle shoot", discipline: "Photography", span: "md:col-span-4" },
+  { src: "/images/work/m3.png", title: "Campaign series", discipline: "Social Media", span: "md:col-span-6" },
+  { src: "/images/work/p3.png", title: "Offer campaign", discipline: "Google Ads", span: "md:col-span-6" },
 ];
 
-const Work = () => {
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+export default function Work() {
+  const container = useRef<HTMLElement>(null);
+  const [active, setActive] = useState<Project | null>(null);
+
+  useGSAP(
+    () => {
+      gsap.utils.toArray<HTMLElement>(".work-tile").forEach((tile, i) => {
+        gsap.fromTo(
+          tile,
+          { y: 60, rotateX: 14, autoAlpha: 0 },
+          {
+            y: 0,
+            rotateX: 0,
+            autoAlpha: 1,
+            duration: 0.9,
+            delay: (i % 2) * 0.08,
+            ease: "power3.out",
+            scrollTrigger: { trigger: tile, start: "top 92%" },
+          },
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>(".work-reveal").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 28, autoAlpha: 0 },
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.8,
+            ease: "power3.out",
+            scrollTrigger: { trigger: el, start: "top 90%" },
+          },
+        );
+      });
+    },
+    { scope: container },
+  );
 
   return (
-    <section id="work" className="relative w-full py-12 md:py-20 px-6 md:px-12 scroll-mt-24">
-      <div className="max-w-5xl mx-auto mb-12 md:mb-16 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-2.5xl sm:text-3.5xl md:text-5xl lg:text-6xl font-medium mb-6 tracking-tighter leading-[1.1] uppercase">
-            Projects? <br />
-            <span className="text-primary font-normal">Our Work.</span>
-          </h2>
-          <p className="text-sm sm:text-base md:text-lg text-gray-400 max-w-2xl leading-relaxed mx-auto mt-6 font-normal">
-            A showcase of our high-performance digital marketing campaigns,
-            cinematic brand stories, and data-driven success in the UAE.
+    <section
+      ref={container}
+      id="work"
+      className="relative w-full scroll-mt-24 bg-[#111111] px-6 py-24 md:px-10 lg:py-32"
+      style={{ perspective: "1800px" }}
+    >
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <p className="work-reveal mb-4 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gray-500">
+              <span className="h-px w-8 bg-primary/70" />
+              Selected work
+            </p>
+            <h2 className="work-reveal text-3xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+              Made in-house,
+              <span className="text-primary"> start to finish.</span>
+            </h2>
+          </div>
+          <p className="work-reveal max-w-sm text-[15px] leading-relaxed text-gray-400">
+            Every frame below was planned, shot and edited by our own team in
+            Abu Dhabi.
           </p>
-        </motion.div>
-      </div>
+        </div>
 
-      <div className="max-w-5xl mx-auto">
-        <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 grid-flow-row-dense"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-        >
-          {imageItems.map((item, index) => (
-            <motion.div
-              key={item.id}
-              variants={itemVariants}
-              className={cn(
-                "group relative flex project-card w-full cursor-pointer items-end overflow-hidden rounded-2xl md:rounded-[2.5rem] border border-white/10 bg-white/5 p-6 transition-all duration-500 hover:border-primary/50",
-                item.span,
-              )}
-              whileHover={{ scale: 0.98 }}
-              onClick={() => setSelectedIndex(index)}
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+          {PROJECTS.map((project, i) => (
+            <button
+              key={project.src + i}
+              type="button"
+              onClick={() => setActive(project)}
+              className={`work-tile group relative block overflow-hidden rounded-2xl border border-white/[0.08]
+                          bg-[#0d0d0d] text-left will-change-transform
+                          transition-all duration-500 hover:border-primary/35
+                          focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary
+                          ${project.span}`}
             >
-              <img
-                src={item.url}
-                alt="Work project"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+              <Image
+                src={project.src}
+                alt={`${project.title} — ${project.discipline} by Elevate Labs, Abu Dhabi`}
+                width={1000}
+                height={800}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="h-[240px] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05] sm:h-[300px] lg:h-[340px]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-80" />
 
-              <div className="absolute top-6 right-6 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
-                <div className="w-10 h-10 rounded-full bg-primary/20 backdrop-blur-md flex items-center justify-center text-primary border border-primary/30">
-                  <X className="rotate-45" size={20} />
+              {/* Tames bright client artwork and carries the caption */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/20 to-transparent
+                           opacity-85 transition-opacity duration-500 group-hover:opacity-60"
+              />
+
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
+                <div>
+                  <p className="text-[10.5px] uppercase tracking-[0.2em] text-primary/90">
+                    {project.discipline}
+                  </p>
+                  <p className="mt-1.5 text-[15px] font-semibold text-white">
+                    {project.title}
+                  </p>
                 </div>
+                <span
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15
+                             bg-white/[0.06] backdrop-blur-sm transition-all duration-400
+                             group-hover:border-primary/50 group-hover:bg-primary group-hover:text-black"
+                >
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
               </div>
-            </motion.div>
+            </button>
           ))}
-        </motion.div>
+        </div>
+
+        <div className="work-reveal mt-14 text-center">
+          <Link
+            href="/contact"
+            className="group inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03]
+                       px-8 py-4 text-sm font-semibold text-white transition-all duration-300
+                       hover:border-primary/50 hover:bg-white/[0.07]"
+          >
+            Start a project like these
+            <ArrowUpRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
+        </div>
       </div>
 
-      <AnimatePresence>
-        {selectedIndex !== null && (
-          <ImageModal
-            items={imageItems}
-            currentIndex={selectedIndex}
-            onIndexChange={setSelectedIndex}
-            onClose={() => setSelectedIndex(null)}
-          />
-        )}
-      </AnimatePresence>
+      {/* Lightbox */}
+      {active && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={active.title}
+          onClick={() => setActive(null)}
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-5 backdrop-blur-md"
+        >
+          <button
+            type="button"
+            onClick={() => setActive(null)}
+            aria-label="Close"
+            className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-white/15
+                       bg-white/[0.06] text-white transition-colors hover:border-primary/50 hover:text-primary"
+          >
+            <X className="h-5 w-5" />
+          </button>
+          <figure
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[88vh] w-full max-w-4xl overflow-hidden rounded-2xl border border-white/10"
+          >
+            <Image
+              src={active.src}
+              alt={active.title}
+              width={1600}
+              height={1200}
+              className="max-h-[78vh] w-full object-contain bg-[#0a0a0a]"
+            />
+            <figcaption className="flex items-center justify-between gap-4 bg-[#0d0d0d] px-6 py-4">
+              <span className="text-[15px] font-semibold text-white">{active.title}</span>
+              <span className="text-[11px] uppercase tracking-[0.2em] text-primary/90">
+                {active.discipline}
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      )}
     </section>
   );
-};
-
-export default Work;
+}
