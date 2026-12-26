@@ -5,6 +5,7 @@ import LenisScroll from "@/components/LenisScroll";
 import Navigation from "@/components/Navigation";
 import CustomCursor from "@/components/CustomCursor";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import StructuredData from "@/components/StructuredData";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -107,6 +108,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="theme-color" content="#111111" />
+        <StructuredData />
       </head>
       <body
         className={`${poppins.variable} ${montserrat.variable} antialiased bg-background text-foreground`}

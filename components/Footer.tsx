@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { SERVICES, NAV_LINKS } from "@/lib/constants";
-import { Twitter, Linkedin, Instagram, Mail } from "lucide-react";
+import { Twitter, Linkedin, Instagram, Mail, Phone, MapPin } from "lucide-react";
 
 const Footer = () => {
   return (
     <footer className="border-t border-white/10 bg-background pt-20 pb-10 text-gray-400 px-6 md:px-12 w-full">
-      <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+      <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
         {/* Brand Column */}
         <div>
           <Link href="/" className="group block">
@@ -130,6 +130,47 @@ const Footer = () => {
               ),
             )}
           </div>
+        </div>
+
+        {/* Contact Column — consistent NAP details for local search */}
+        <div className="lg:col-span-1">
+          <h3 className="text-white font-semibold mb-6 text-sm md:text-base">
+            Get in touch
+          </h3>
+          <ul className="space-y-4 text-xs md:text-sm font-normal not-italic">
+            <li>
+              <a
+                href="tel:+971525942338"
+                className="group flex items-start gap-2.5 hover:text-primary transition-colors"
+              >
+                <Phone size={15} className="mt-0.5 shrink-0 text-primary" />
+                <span>
+                  +971 52 594 2338
+                  <br />
+                  +971 52 658 7709
+                </span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="mailto:info@elevatelabsmedia.ae"
+                className="flex items-start gap-2.5 hover:text-primary transition-colors break-all"
+              >
+                <Mail size={15} className="mt-0.5 shrink-0 text-primary" />
+                info@elevatelabsmedia.ae
+              </a>
+            </li>
+            <li className="flex items-start gap-2.5 leading-relaxed">
+              <MapPin size={15} className="mt-0.5 shrink-0 text-primary" />
+              <span>
+                Office 403, Falcon Tower,
+                <br />
+                311 Hamdan Bin Mohammed St,
+                <br />
+                Al Hisn &ndash; W2, Abu Dhabi, UAE
+              </span>
+            </li>
+          </ul>
         </div>
       </div>
 
