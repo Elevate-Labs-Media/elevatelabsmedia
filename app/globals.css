@@ -1,4 +1,11 @@
-@import "tailwindcss";
+/* source(none) disables Tailwind's automatic file scanning, which otherwise
+   reads binary files (PDF/XLSX/images) in the project root and emits invalid
+   CSS. Sources are declared explicitly below — also a faster build. */
+@import "tailwindcss" source(none);
+
+@source "../app/**/*.{ts,tsx,mdx}";
+@source "../components/**/*.{ts,tsx,mdx}";
+@source "../lib/**/*.{ts,tsx,mdx}";
 
 @theme {
   --color-background: #111111;
