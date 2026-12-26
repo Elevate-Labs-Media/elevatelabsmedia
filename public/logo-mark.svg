@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080">
+  <defs>
+    <style>
+      .cls-1 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-2 {
+        font-family: Poppins-SemiBold, Poppins;
+        font-size: 41px;
+        font-weight: 600;
+      }
+
+      .cls-3 {
+        letter-spacing: 0em;
+      }
+
+      .cls-4 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-5 {
+        letter-spacing: -.04em;
+      }
+
+      .cls-6 {
+        letter-spacing: -.01em;
+      }
+
+      .cls-7 {
+        fill: #e6e6e5;
+        font-family: MenorRegular, Menor;
+        font-size: 166.72px;
+      }
+
+      .cls-8 {
+        fill: #aacf37;
+      }
+    </style>
+  </defs>
+  <g>
+    <text class="cls-7" transform="translate(402.16 474.38)"><tspan x="0" y="0">El</tspan><tspan class="cls-1" x="124.54" y="0">e</tspan><tspan class="cls-5" x="215.07" y="0">v</tspan><tspan class="cls-6" x="296.77" y="0">a</tspan><tspan class="cls-4" x="382.3" y="0">t</tspan><tspan class="cls-3" x="428.98" y="0">e </tspan></text>
+    <text class="cls-7" transform="translate(406.08 604.53)"><tspan x="0" y="0">Labs.</tspan></text>
+    <rect class="cls-8" x="105.65" y="474.61" width="69.79" height="83" rx="1.59" ry="1.59"/>
+    <rect class="cls-8" x="175.44" y="553.24" width="201.65" height="63.98" rx="6.62" ry="6.62"/>
+    <path class="cls-8" d="M370.47,417.95h-143.43c-5.9,0-8.85,7.13-4.68,11.31l27.39,27.37c1.24,1.24,2.93,1.94,4.68,1.94h116.04c3.66,0,6.62,2.96,6.62,6.62v50.71c0,3.66-2.96,6.62-6.62,6.62h-140.86c-1.76,0-3.44-.7-4.68-1.94l-49.48-49.5v-.83h-.83l-11.68-11.68-55.34-55.34c-1.24-1.24-1.94-2.93-1.94-4.68v-37.93c0-3.66,2.96-6.62,6.62-6.62h258.2c3.66,0,6.62,2.96,6.62,6.62v50.71c0,3.66-2.96,6.62-6.62,6.62Z"/>
+  </g>
+  <text class="cls-2" transform="translate(105.65 673.81) scale(.97 1)"><tspan x="0" y="0">Media And Advertisements - L.L.C - S.P.C</tspan></text>
+</svg>

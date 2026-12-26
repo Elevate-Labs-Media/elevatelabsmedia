@@ -1,342 +1,196 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, X, ArrowUpRight, Phone } from "lucide-react";
-import { NAV_LINKS } from "@/lib/constants";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
+import { Menu, X, ArrowRight, ChevronDown } from "lucide-react";
+import { SERVICES } from "@/lib/services";
 
-const Navigation = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+const LINKS = [
+  { name: "Home", href: "/" },
+  { name: "Services", href: "/services", hasMenu: true },
+  { name: "Work", href: "/work" },
+  { name: "About", href: "/about" },
+  { name: "Insights", href: "/blog" },
+  { name: "Careers", href: "/careers" },
+];
+
+export default function Navigation() {
   const pathname = usePathname();
-  const headerRef = useRef<HTMLElement>(null);
-  const logoRef = useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLAnchorElement>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const isFirstRender = useRef(true);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
 
-  const toggleOpen = () => setIsOpen(!isOpen);
-
-  // Set mounted flag on client side
   useEffect(() => {
-    setMounted(true);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Entrance animation for header and its elements on page load
-  useGSAP(
-    () => {
-      if (!mounted) return;
-      if (!headerRef.current || !logoRef.current || !buttonRef.current) return;
+  // Close the drawer on navigation and lock the body while it is open
+  useEffect(() => {
+    setOpen(false);
+    setServicesOpen(false);
+  }, [pathname]);
 
-      // Set initial state to prevent any layout flash
-      gsap.set(headerRef.current, { y: -100, opacity: 0 });
-      gsap.set(logoRef.current, { scale: 0.9, opacity: 0 });
-      gsap.set(buttonRef.current, { scale: 0.9, opacity: 0 });
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
-      const tl = gsap.timeline();
-      tl.to(headerRef.current, {
-        y: 0,
-        opacity: 1,
-        duration: 0.8,
-        ease: "power3.out",
-      }).to(
-        [logoRef.current, buttonRef.current],
-        {
-          scale: 1,
-          opacity: 1,
-          duration: 0.6,
-          ease: "power2.out",
-          stagger: 0.1,
-        },
-        "-=0.4",
-      );
-    },
-    { dependencies: [mounted] },
-  );
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
-  // Animation for side menu open / close
-  useGSAP(
-    () => {
-      if (!mounted) return;
-      if (!menuRef.current) return;
-
-      if (isFirstRender.current) {
-        isFirstRender.current = false;
-        return;
-      }
-
-      if (isOpen) {
-        // Animate menu container in
-        gsap.to(menuRef.current, {
-          x: "0%",
-          autoAlpha: 1, // handles visibility: visible and opacity: 1
-          duration: 0.6,
-          ease: "power3.out",
-        });
-
-        // Staggered animate the nav links
-        gsap.fromTo(
-          ".nav-link-item",
-          { x: 50, opacity: 0 },
-          {
-            x: 0,
-            opacity: 1,
-            stagger: 0.06,
-            duration: 0.5,
-            ease: "power2.out",
-            overwrite: "auto",
-          },
-        );
-      } else {
-        // Staggered animate the nav links out
-        gsap.to(".nav-link-item", {
-          x: 50,
-          opacity: 0,
-          stagger: 0.03,
-          duration: 0.3,
-          ease: "power2.in",
-          overwrite: "auto",
-        });
-
-        // Animate menu container out
-        gsap.to(menuRef.current, {
-          x: "100%",
-          autoAlpha: 0, // handles visibility: invisible and opacity: 0
-          duration: 0.5,
-          ease: "power3.inOut",
-          delay: 0.1,
-        });
-      }
-    },
-    { dependencies: [isOpen, mounted] },
-  );
-
-  // 1. Static Placeholder layout for Server-Side Rendering (SSR) & Initial Hydration
-  // Contains full link structures so they are 100% indexable by search engine bots (SEO)
-  if (!mounted) {
-    return (
-      <>
-        <header
-          className="fixed top-6 left-0 w-full z-[999] px-4 md:px-10 flex justify-center text-white"
-          role="banner"
-        >
-          <div className="w-full max-w-5xl glass rounded-full px-6 py-6 flex items-center justify-between shadow-2xl border border-white/10 backdrop-blur-xl bg-[#111111]/60">
-            <div className="flex items-center">
-              <Link
-                href="/#hero"
-                className="pointer-events-auto flex items-center gap-2 group"
-                aria-label="Elevate Labs — Go to homepage"
-              >
-                <img
-                  src="/logo.png"
-                  alt="Elevate Labs Logo"
-                  className="h-6 w-auto object-contain"
-                />
-              </Link>
-            </div>
-
-            <nav
-              className="hidden lg:flex items-center gap-8"
-              aria-label="Main navigation"
-            >
-              {[
-                { name: "Home", href: "/" },
-                { name: "Services", href: "/#services" },
-                { name: "Works", href: "/#work" },
-                { name: "About Us", href: "/#about" },
-                { name: "Careers", href: "/careers" },
-                { name: "Contact Us", href: "/#contact" },
-              ].map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="text-sm sm:text-base font-normal text-gray-300 hover:text-primary transition-colors duration-300"
-                >
-                  {link.name}
-                </Link>
-              ))}
-            </nav>
-
-            <div className="flex items-center gap-3">
-              <Link
-                href="/#contact"
-                className="pointer-events-auto w-10 h-10 rounded-full bg-primary text-black flex items-center justify-center hover:scale-105 hover:bg-white hover:text-black transition-all duration-300"
-              >
-                <ArrowUpRight size={20} />
-              </Link>
-              <a
-                href="tel:+971526587709"
-                className="pointer-events-auto w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-white/20 hover:scale-105 transition-all duration-300"
-              >
-                <Phone size={18} />
-              </a>
-              <button
-                className="pointer-events-auto w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-white/20 hover:scale-105 transition-all duration-300"
-                aria-label="Toggle Menu"
-              >
-                <Menu size={20} />
-              </button>
-            </div>
-          </div>
-        </header>
-
-        <div className="fixed top-0 right-0 w-full sm:w-[40vw] lg:w-[400px] h-[100dvh] bg-black/95 backdrop-blur-xl z-40 border-l border-white/10 flex flex-col px-12 pt-[120px] pb-12 overflow-y-auto translate-x-full invisible">
-          <nav className="flex flex-col gap-6 mt-auto mb-auto">
-            {NAV_LINKS.map((link) => (
-              <div
-                key={link.href}
-                className="nav-link-item opacity-0 translate-x-[50px]"
-              >
-                <Link
-                  href={link.href}
-                  className={`text-2xl sm:text-3xl md:text-6xl font-medium hover:text-primary transition-colors ${
-                    pathname === link.href ? "text-primary" : "text-white"
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              </div>
-            ))}
-          </nav>
-        </div>
-      </>
-    );
-  }
-
-  // 2. Interactive layout with GSAP Animations loaded client-side
   return (
     <>
-      <header
-        ref={headerRef}
-        className="fixed top-6 left-0 w-full z-[999] px-4 md:px-10 flex justify-center text-white"
-        role="banner"
-      >
-        <div className="w-full max-w-5xl glass rounded-full px-6 py-6 flex items-center justify-between shadow-2xl border border-white/10 backdrop-blur-xl bg-[#111111]/60">
-          <div ref={logoRef} className="flex items-center">
-            <Link
-              href="/#hero"
-              className="pointer-events-auto flex items-center gap-2 group"
-              aria-label="Elevate Labs — Go to homepage"
-              onClick={(e) => {
-                setIsOpen(false);
-                if (pathname === "/") {
-                  e.preventDefault();
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }
-              }}
-            >
-              <img
-                src="/logo.png"
-                alt="Elevate Labs Logo"
-                className="h-6 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-              />
-            </Link>
-          </div>
+      <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-5">
+        <nav
+          className={`mx-auto flex max-w-6xl items-center justify-between gap-6 rounded-full border px-5 py-3 transition-all duration-400 sm:px-6
+            ${
+              scrolled
+                ? "border-white/[0.09] bg-[#0d0d0d]/85 shadow-[0_8px_40px_rgba(0,0,0,0.5)] backdrop-blur-xl"
+                : "border-white/[0.06] bg-[#0d0d0d]/45 backdrop-blur-md"
+            }`}
+          aria-label="Main"
+        >
+          <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Elevate Labs home">
+            <Image
+              src="/logo-mark.svg"
+              alt=""
+              width={30}
+              height={30}
+              className="h-[26px] w-[26px]"
+              priority
+            />
+            <span className="hidden text-[15px] font-bold tracking-tight text-white sm:block">
+              Elevate Labs
+            </span>
+          </Link>
 
-          <nav
-            className="hidden lg:flex items-center gap-8"
-            aria-label="Main navigation"
-          >
-            {[
-              { name: "Home", href: "/" },
-              { name: "Services", href: "/#services" },
-              { name: "Works", href: "/#work" },
-              { name: "About Us", href: "/#about" },
-              { name: "Careers", href: "/careers" },
-              { name: "Contact Us", href: "/#contact" },
-            ].map((link) => (
-              <Link
+          {/* Desktop links */}
+          <ul className="hidden items-center gap-1 lg:flex">
+            {LINKS.map((link) => (
+              <li
                 key={link.href}
-                href={link.href}
-                onClick={(e) => {
-                  setIsOpen(false);
-                  // Custom smooth scroll handling for hash links on the same page
-                  if (link.href.startsWith("/#") && pathname === "/") {
-                    const targetId = link.href.substring(2);
-                    const element = document.getElementById(targetId);
-                    if (element) {
-                      e.preventDefault();
-                      element.scrollIntoView({ behavior: "smooth" });
-                    }
-                  }
-                }}
-                className={`text-sm sm:text-base font-normal hover:text-primary transition-colors duration-300 ${
-                  pathname === link.href ? "text-primary" : "text-gray-300"
-                }`}
+                className="relative"
+                onMouseEnter={() => link.hasMenu && setServicesOpen(true)}
+                onMouseLeave={() => link.hasMenu && setServicesOpen(false)}
               >
-                {link.name}
-              </Link>
-            ))}
-          </nav>
+                <Link
+                  href={link.href}
+                  className={`flex items-center gap-1 rounded-full px-3.5 py-2 text-[13.5px] font-medium transition-colors duration-300
+                    ${isActive(link.href) ? "text-primary" : "text-gray-300 hover:text-white"}`}
+                >
+                  {link.name}
+                  {link.hasMenu && (
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform duration-300 ${servicesOpen ? "rotate-180" : ""}`}
+                    />
+                  )}
+                </Link>
 
-          <div className="flex items-center gap-3">
+                {/* Services mega-menu */}
+                {link.hasMenu && (
+                  <div
+                    className={`absolute left-1/2 top-full w-[440px] -translate-x-1/2 pt-3 transition-all duration-300
+                      ${servicesOpen ? "pointer-events-auto opacity-100 translate-y-0" : "pointer-events-none opacity-0 -translate-y-1"}`}
+                  >
+                    <div className="grid grid-cols-2 gap-1 rounded-2xl border border-white/[0.09] bg-[#0d0d0d]/95 p-2.5 shadow-[0_20px_60px_rgba(0,0,0,0.6)] backdrop-blur-xl">
+                      {SERVICES.map((s) => (
+                        <Link
+                          key={s.slug}
+                          href={`/services/${s.slug}`}
+                          className="rounded-xl px-3.5 py-3 transition-colors duration-200 hover:bg-white/[0.06]"
+                        >
+                          <span className="block text-[13px] font-semibold text-white">
+                            {s.navTitle}
+                          </span>
+                          <span className="mt-0.5 block text-[11.5px] text-gray-500">
+                            {s.tagline}
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex items-center gap-2">
             <Link
-              ref={buttonRef}
-              href="/#contact"
-              className="pointer-events-auto hidden sm:flex px-5 py-2 border border-white/20 text-white font-semibold text-xs md:text-sm rounded-full tracking-wider hover:bg-white hover:text-black hover:scale-105 transition-all duration-300 uppercase"
-              onClick={(e) => {
-                setIsOpen(false);
-                if (pathname === "/") {
-                  e.preventDefault();
-                  const contactElement = document.getElementById("contact");
-                  if (contactElement) {
-                    contactElement.scrollIntoView({ behavior: "smooth" });
-                  }
-                }
-              }}
+              href="/contact"
+              className="hidden items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-[13px] font-semibold text-black
+                         transition-all duration-300 hover:scale-[1.04] hover:bg-white sm:inline-flex"
             >
               Contact
+              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
+
             <button
-              onClick={toggleOpen}
-              className="pointer-events-auto w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-white/20 hover:scale-105 transition-all duration-300 lg:hidden"
-              aria-label="Toggle Menu"
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04]
+                         text-white transition-colors hover:border-primary/40 lg:hidden"
             >
-              {isOpen ? <X size={20} /> : <Menu size={20} />}
+              {open ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
             </button>
           </div>
-        </div>
+        </nav>
       </header>
 
+      {/* Mobile drawer */}
       <div
-        ref={menuRef}
-        className="fixed top-0 right-0 w-full sm:w-[40vw] lg:w-[400px] h-[100dvh] bg-black/95 backdrop-blur-xl z-40 border-l border-white/10 flex flex-col px-12 pt-[120px] pb-12 overflow-y-auto translate-x-full invisible"
+        className={`fixed inset-0 z-40 bg-[#0b0b0b]/98 backdrop-blur-xl transition-all duration-400 lg:hidden
+          ${open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"}`}
       >
-        <nav className="flex flex-col gap-6 mt-auto mb-auto">
-          {NAV_LINKS.map((link) => (
-            <div
-              key={link.href}
-              className="nav-link-item opacity-0 translate-x-[50px]"
-            >
-              <Link
-                href={link.href}
-                onClick={(e) => {
-                  setIsOpen(false);
-                  // Custom smooth scroll handling for hash links on the same page
-                  if (link.href.startsWith("/#") && pathname === "/") {
-                    const targetId = link.href.substring(2);
-                    const element = document.getElementById(targetId);
-                    if (element) {
-                      e.preventDefault();
-                      element.scrollIntoView({ behavior: "smooth" });
-                    }
-                  }
-                }}
-                className={`text-2xl sm:text-3xl md:text-6xl font-medium hover:text-primary transition-colors ${
-                  pathname === link.href ? "text-primary" : "text-white"
-                }`}
-              >
-                {link.name}
-              </Link>
-            </div>
-          ))}
-        </nav>
+        <div className="flex h-full flex-col overflow-y-auto px-6 pb-10 pt-28">
+          <ul className="space-y-1">
+            {LINKS.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className={`block border-b border-white/[0.07] py-4 text-2xl font-bold tracking-tight transition-colors
+                    ${isActive(link.href) ? "text-primary" : "text-white"}`}
+                >
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mb-3 mt-9 text-[11px] uppercase tracking-[0.22em] text-gray-600">
+            Services
+          </p>
+          <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+            {SERVICES.map((s) => (
+              <li key={s.slug}>
+                <Link
+                  href={`/services/${s.slug}`}
+                  className="block rounded-xl px-3 py-2.5 text-[14px] text-gray-400 transition-colors hover:bg-white/[0.05] hover:text-white"
+                >
+                  {s.navTitle}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <Link
+            href="/contact"
+            className="mt-10 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4
+                       text-sm font-semibold text-black transition-colors hover:bg-white"
+          >
+            Start your 5-day free trial
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
       </div>
     </>
   );
-};
-
-export default Navigation;
+}

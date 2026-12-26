@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { SERVICES, NAV_LINKS } from "@/lib/constants";
+import { NAV_LINKS } from "@/lib/constants";
+import { SERVICES } from "@/lib/services";
 import { Twitter, Linkedin, Instagram, Mail, Phone, MapPin } from "lucide-react";
 
 const Footer = () => {
@@ -104,31 +105,15 @@ const Footer = () => {
             Our Expertise
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
-            {Object.entries(SERVICES).map(([slug, service]) =>
-              [
-                "digital-marketing",
-                "branding",
-                "creative-design",
-                "media-production",
-                "e-commerce",
-                "seo-optimization",
-              ].includes(slug) ? (
-                <Link
-                  key={slug}
-                  href={`/${slug}`}
-                  className="text-gray-400 hover:text-primary transition-colors text-xs md:text-base font-normal"
-                >
-                  {service.title}
-                </Link>
-              ) : (
-                <div
-                  key={slug}
-                  className="text-gray-400 hover:text-primary transition-colors cursor-default text-xs md:text-base font-normal"
-                >
-                  {service.title}
-                </div>
-              ),
-            )}
+            {SERVICES.map((service) => (
+              <Link
+                key={service.slug}
+                href={`/services/${service.slug}`}
+                className="text-gray-400 hover:text-primary transition-colors text-xs md:text-base font-normal"
+              >
+                {service.navTitle}
+              </Link>
+            ))}
           </div>
         </div>
 
