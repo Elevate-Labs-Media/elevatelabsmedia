@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { blogs } from "@/lib/blogs";
 
 export const dynamic = "force-static";
 
@@ -29,5 +30,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === "" ? 1 : 0.8,
   }));
 
-  return routes;
+  // Individual articles, so each post can be indexed on its own
+  const posts = blogs.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  return [...routes, ...posts];
 }
