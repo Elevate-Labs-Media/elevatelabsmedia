@@ -1,21 +1,26 @@
-@import "tailwindcss/index.css";
+@import "tailwindcss";
 
 @theme {
-  --color-background: #1a1b1b;
+  --color-background: #111111;
   --color-foreground: #ffffff;
   
   --font-sans: var(--font-geist-sans), sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
+  --font-serif: var(--font-cormorant), serif;
+  --font-cursive: var(--font-great-vibes), cursive;
   
   /* Background Variants */
-  --bg-dark-1: #000000;
-  --bg-dark-2: #1a1b1b;
+  --bg-dark-1: #111111;
+  --bg-dark-2: #1a1a1a;
   
-  /* Custom Colors */
-  --color-primary: #abdd37; /* Neon Green Accent */
-  --color-primary-glow: rgba(171, 221, 55, 0.15);
+  /* Brand Colors */
+  --color-primary: #A6C63A; /* Elevate Green */
+  --color-primary-glow: rgba(166, 198, 58, 0.15);
   --color-secondary: #e7e8e8; /* Submark Light Grey */
   --color-accent: #2d2d2d;
+  --color-accent-teal: #00D9FF; /* Electric Teal */
+  --color-accent-gold: #FFB703; /* Warm Gold */
+  --color-success: #FFB703; /* Success States */
   
   /* Glassmorphism Utilities */
   --glass-bg: rgba(255, 255, 255, 0.05);
@@ -105,3 +110,38 @@ body {
   background-color: var(--color-primary);
   color: #000000;
 }
+
+/* Keyboard Accessibility — Focus Visible */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Project Cards Responsive Height */
+.project-card {
+  height: 280px !important;
+}
+
+@media (min-width: 640px) {
+  .project-card {
+    height: 360px !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-card {
+    height: 450px !important;
+  }
+}
+

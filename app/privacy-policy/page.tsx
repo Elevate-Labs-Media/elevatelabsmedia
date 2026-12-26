@@ -11,8 +11,8 @@ export default function PrivacyPolicy() {
   const lastUpdated = "March 10, 2026";
 
   return (
-    <main className="min-h-screen bg-black text-gray-300 py-24 px-4 md:px-10">
-      <div className="max-w-4xl mx-auto">
+    <main className="min-h-screen bg-black text-gray-300 py-24 px-6 md:px-12 w-full text-sm md:text-base font-normal">
+      <div className="max-w-5xl mx-auto">
         <Link
           href="/"
           className="inline-flex items-center text-primary hover:text-white transition-colors mb-12 group"
@@ -22,7 +22,7 @@ export default function PrivacyPolicy() {
         </Link>
 
         <header className="mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+          <h1 className="text-2.5xl md:text-4.5xl font-medium text-white mb-4">
             Privacy Policy
           </h1>
           <p className="text-sm text-gray-500 italic">
@@ -32,7 +32,7 @@ export default function PrivacyPolicy() {
 
         <div className="prose prose-invert max-w-none space-y-12">
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-6">
+            <h2 className="text-lg md:text-2.5xl font-medium text-white mb-6">
               Introduction
             </h2>
             <p className="leading-relaxed">
@@ -45,7 +45,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-6">
+            <h2 className="text-lg md:text-2.5xl font-medium text-white mb-6">
               Information Collection
             </h2>
             <p className="leading-relaxed mb-4">
@@ -66,7 +66,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-6">
+            <h2 className="text-lg md:text-2.5xl font-medium text-white mb-6">
               How We Use Your Information
             </h2>
             <p className="leading-relaxed mb-4">
@@ -86,7 +86,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-6">
+            <h2 className="text-lg md:text-2.5xl font-medium text-white mb-6">
               Data Protection and Security
             </h2>
             <p className="leading-relaxed">
@@ -98,7 +98,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-6">
+            <h2 className="text-lg md:text-2.5xl font-medium text-white mb-6">
               Cookie Usage
             </h2>
             <p className="leading-relaxed">
@@ -111,7 +111,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-6">
+            <h2 className="text-lg md:text-2.5xl font-medium text-white mb-6">
               Third-Party Sharing
             </h2>
             <p className="leading-relaxed">
@@ -125,7 +125,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-6">
+            <h2 className="text-lg md:text-2.5xl font-medium text-white mb-6">
               Data Retention
             </h2>
             <p className="leading-relaxed">
@@ -137,7 +137,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-6">
+            <h2 className="text-lg md:text-2.5xl font-medium text-white mb-6">
               Policy Updates
             </h2>
             <p className="leading-relaxed">
@@ -149,7 +149,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section className="bg-white/5 p-8 rounded-2xl border border-white/10">
-            <h2 className="text-2xl font-semibold text-white mb-6 mt-0">
+            <h2 className="text-lg md:text-2.5xl font-medium text-white mb-6 mt-0">
               Contact Information
             </h2>
             <p className="leading-relaxed">

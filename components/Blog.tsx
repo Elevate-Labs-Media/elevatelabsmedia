@@ -29,7 +29,7 @@ const Blog = () => {
       id="blog"
       className="py-12 md:py-20 px-6 md:px-12 min-h-[60vh] scroll-mt-24"
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         <motion.div
           key="grid"
           initial={{ opacity: 0 }}
@@ -41,11 +41,11 @@ const Blog = () => {
             <div className="inline-block px-4 py-1.5 mb-6 text-xs font-mono text-primary border border-primary/30 rounded-full bg-accent/10 backdrop-blur-sm tracking-wider uppercase">
               ✱ Latest Insights
             </div>
-            <h2 className="text-5xl md:text-8xl font-black mb-6 tracking-tighter leading-none uppercase">
+            <h2 className="text-2.5xl sm:text-3.5xl md:text-5xl lg:text-6xl font-medium mb-6 tracking-tighter leading-[1.1] uppercase">
               Insights? <br />
-              <span className="text-primary italic">Our Journal.</span>
+              <span className="text-primary font-normal italic">Our Journal.</span>
             </h2>
-            <p className="text-base md:text-xl text-gray-400 max-w-2xl mx-auto">
+            <p className="text-sm sm:text-base md:text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed font-normal">
               Insights from the <strong>best marketing agency in UAE</strong>.
               Exploring digital innovation and{" "}
               <strong>digital marketing Dubai</strong> strategies.
@@ -69,14 +69,14 @@ const Blog = () => {
                   className="group block p-8 rounded-[2rem] bg-white/5 border border-white/10 hover:border-primary/40 hover:bg-white/[0.08] transition-all duration-300 flex flex-col h-full"
                 >
                   <div className="flex items-center justify-between mb-6">
-                    <span className="text-primary font-bold text-xs uppercase tracking-widest px-3 py-1 bg-primary/10 rounded-full">
+                    <span className="text-primary font-medium text-xs uppercase tracking-widest px-3 py-1 bg-primary/10 rounded-full">
                       {blog.category}
                     </span>
                   </div>
-                  <h3 className="text-2xl md:text-3xl font-bold group-hover:text-primary transition-colors leading-tight mb-3">
+                  <h3 className="text-lg md:text-xl font-medium group-hover:text-primary transition-colors leading-tight mb-3">
                     {blog.title}
                   </h3>
-                  <p className="text-gray-400 text-sm md:text-base leading-relaxed">
+                  <p className="text-gray-400 text-sm md:text-base leading-relaxed font-normal">
                     {blog.description}
                   </p>
                 </Link>

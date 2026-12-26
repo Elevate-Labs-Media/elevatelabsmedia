@@ -11,8 +11,8 @@ export default function TermsOfService() {
   const lastUpdated = "March 10, 2026";
 
   return (
-    <main className="min-h-screen bg-black text-gray-300 py-24 px-4 md:px-10">
-      <div className="max-w-4xl mx-auto">
+    <main className="min-h-screen bg-black text-gray-300 py-24 px-6 md:px-12 w-full text-sm md:text-base font-normal">
+      <div className="max-w-5xl mx-auto">
         <Link
           href="/"
           className="inline-flex items-center text-primary hover:text-white transition-colors mb-12 group"
@@ -22,7 +22,7 @@ export default function TermsOfService() {
         </Link>
 
         <header className="mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+          <h1 className="text-2.5xl md:text-4.5xl font-medium text-white mb-4">
             Terms of Service
           </h1>
           <p className="text-sm text-gray-500 italic">
@@ -32,7 +32,7 @@ export default function TermsOfService() {
 
         <div className="prose prose-invert max-w-none space-y-12">
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-6">
+            <h2 className="text-lg md:text-2.5xl font-medium text-white mb-6">
               1. Acceptance of Terms
             </h2>
             <p className="leading-relaxed">
@@ -45,7 +45,7 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-6">
+            <h2 className="text-lg md:text-2.5xl font-medium text-white mb-6">
               2. Website Usage Rules
             </h2>
             <p className="leading-relaxed mb-4">
@@ -72,7 +72,7 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-6">
+            <h2 className="text-lg md:text-2.5xl font-medium text-white mb-6">
               3. Intellectual Property Rights
             </h2>
             <p className="leading-relaxed">
@@ -86,7 +86,7 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-6">
+            <h2 className="text-lg md:text-2.5xl font-medium text-white mb-6">
               4. Limitation of Liability
             </h2>
             <p className="leading-relaxed">
@@ -99,7 +99,7 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-6">
+            <h2 className="text-lg md:text-2.5xl font-medium text-white mb-6">
               5. Updates to Terms
             </h2>
             <p className="leading-relaxed">
@@ -112,7 +112,7 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-6">
+            <h2 className="text-lg md:text-2.5xl font-medium text-white mb-6">
               6. Governing Law
             </h2>
             <p className="leading-relaxed">
@@ -124,7 +124,7 @@ export default function TermsOfService() {
           </section>
 
           <section className="bg-white/5 p-8 rounded-2xl border border-white/10">
-            <h2 className="text-2xl font-semibold text-white mb-6 mt-0">
+            <h2 className="text-lg md:text-2.5xl font-medium text-white mb-6 mt-0">
               Contact Information
             </h2>
             <p className="leading-relaxed">

@@ -1,12 +1,7 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
-import {
-  motion,
-  AnimatePresence,
-  useMotionValue,
-  useSpring,
-} from "framer-motion";
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { createPortal } from "react-dom";
@@ -23,14 +18,14 @@ const containerVariants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.1,
+      staggerChildren: 0.08,
     } as const,
   },
 };
 
 // Animation variants for each gallery item
 const itemVariants = {
-  hidden: { opacity: 0, y: 20, scale: 0.95 },
+  hidden: { opacity: 0, y: 30, scale: 0.95 },
   visible: {
     opacity: 1,
     y: 0,
@@ -55,7 +50,6 @@ const ImageModal = ({
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
     // Lock scroll
     document.body.style.overflow = "hidden";
@@ -85,20 +79,20 @@ const ImageModal = ({
       onClick={onClose}
     >
       {/* Modal Navigation Buttons */}
-      <div className="absolute inset-x-4 md:inset-x-8 top-1/2 -translate-y-1/2 flex justify-between z-[110] pointer-events-none">
+      <div className="absolute inset-x-2 md:inset-x-8 top-1/2 -translate-y-1/2 flex justify-between z-[110] pointer-events-none">
         <button
           onClick={handlePrev}
-          className="p-4 rounded-full bg-white/10 border border-white/20 text-white backdrop-blur-md hover:bg-primary hover:text-black hover:scale-110 transition-all pointer-events-auto shadow-2xl"
+          className="p-2 md:p-4 rounded-full bg-white/10 border border-white/20 text-white backdrop-blur-md hover:bg-primary hover:text-black hover:scale-110 transition-all pointer-events-auto shadow-2xl"
           aria-label="Previous image"
         >
-          <ChevronLeft size={32} />
+          <ChevronLeft className="w-5 h-5 md:w-8 md:h-8" />
         </button>
         <button
           onClick={handleNext}
-          className="p-4 rounded-full bg-white/10 border border-white/20 text-white backdrop-blur-md hover:bg-primary hover:text-black hover:scale-110 transition-all pointer-events-auto shadow-2xl"
+          className="p-2 md:p-4 rounded-full bg-white/10 border border-white/20 text-white backdrop-blur-md hover:bg-primary hover:text-black hover:scale-110 transition-all pointer-events-auto shadow-2xl"
           aria-label="Next image"
         >
-          <ChevronRight size={32} />
+          <ChevronRight className="w-5 h-5 md:w-8 md:h-8" />
         </button>
       </div>
 
@@ -130,7 +124,7 @@ const ImageModal = ({
 
       {/* Counter */}
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 px-6 py-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white font-mono text-sm shadow-xl">
-        <span className="text-primary font-bold">{currentIndex + 1}</span> /{" "}
+        <span className="text-primary font-medium">{currentIndex + 1}</span> /{" "}
         {items.length}
       </div>
     </motion.div>,
@@ -156,146 +150,73 @@ const imageItems: ImageItem[] = [
 
 const Work = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const [dragConstraint, setDragConstraint] = useState(0);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
-  const targetRef = useRef<HTMLDivElement>(null);
-
-  const x = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 300, damping: 30 });
-
-  // Calculate the draggable area constraint
-  useEffect(() => {
-    const calculateConstraints = () => {
-      if (gridRef.current && containerRef.current) {
-        const containerWidth = containerRef.current.offsetWidth;
-        const gridWidth = gridRef.current.scrollWidth;
-        const newConstraint = Math.min(0, containerWidth - gridWidth - 32);
-        setDragConstraint(newConstraint);
-      }
-    };
-
-    calculateConstraints();
-    window.addEventListener("resize", calculateConstraints);
-    return () => window.removeEventListener("resize", calculateConstraints);
-  }, []);
-
-  const handleNext = () => {
-    const currentX = x.get();
-    const step = 400; // Average item width + gap
-    const nextX = Math.max(currentX - step, dragConstraint);
-    x.set(nextX);
-  };
-
-  const handlePrev = () => {
-    const currentX = x.get();
-    const step = 400;
-    const nextX = Math.min(currentX + step, 0);
-    x.set(nextX);
-  };
 
   return (
-    <section
-      id="work"
-      ref={targetRef}
-      className="relative w-full overflow-hidden py-12 md:py-20 scroll-mt-24"
-    >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 mb-12 md:mb-16 text-center">
+    <section id="work" className="relative w-full py-12 md:py-20 px-6 md:px-12 scroll-mt-24">
+      <div className="max-w-5xl mx-auto mb-12 md:mb-16 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black mb-6 tracking-tighter leading-[1.05] uppercase">
+          <h2 className="text-2.5xl sm:text-3.5xl md:text-5xl lg:text-6xl font-medium mb-6 tracking-tighter leading-[1.1] uppercase">
             Projects? <br />
-            <span className="text-primary">Our Work.</span>
+            <span className="text-primary font-normal">Our Work.</span>
           </h2>
-          <p className="text-base md:text-xl lg:text-2xl text-gray-400 max-w-3xl leading-relaxed mx-auto mt-6">
+          <p className="text-sm sm:text-base md:text-lg text-gray-400 max-w-2xl leading-relaxed mx-auto mt-6 font-normal">
             A showcase of our high-performance digital marketing campaigns,
             cinematic brand stories, and data-driven success in the UAE.
           </p>
         </motion.div>
       </div>
 
-      <div className="relative group/gallery">
-        {/* Navigation Buttons for Gallery - Now relative to gallery container */}
-        <div className="absolute top-1/2 -translate-y-1/2 left-4 right-4 z-20 flex justify-between pointer-events-none">
-          <button
-            onClick={handlePrev}
-            className="p-3 rounded-full bg-black/50 border border-white/20 text-white backdrop-blur-md hover:bg-primary hover:text-black transition-all pointer-events-auto shadow-xl"
-            aria-label="Previous images"
-          >
-            <ChevronLeft size={24} />
-          </button>
-          <button
-            onClick={handleNext}
-            className="p-3 rounded-full bg-black/50 border border-white/20 text-white backdrop-blur-md hover:bg-primary hover:text-black transition-all pointer-events-auto shadow-xl"
-            aria-label="Next images"
-          >
-            <ChevronRight size={24} />
-          </button>
-        </div>
-
-        <div
-          ref={containerRef}
-          className="relative w-full cursor-grab active:cursor-grabbing"
+      <div className="max-w-5xl mx-auto">
+        <motion.div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 grid-flow-row-dense"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
         >
-          <motion.div
-            className="w-max"
-            style={{ x: springX }}
-            drag="x"
-            dragConstraints={{ left: dragConstraint, right: 0 }}
-            dragElastic={0.05}
-          >
+          {imageItems.map((item, index) => (
             <motion.div
-              ref={gridRef}
-              className="grid auto-cols-[16rem] md:auto-cols-[22rem] grid-flow-col gap-4 md:gap-8 px-6 md:px-12"
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.1 }}
+              key={item.id}
+              variants={itemVariants}
+              className={cn(
+                "group relative flex project-card w-full cursor-pointer items-end overflow-hidden rounded-2xl md:rounded-[2.5rem] border border-white/10 bg-white/5 p-6 transition-all duration-500 hover:border-primary/50",
+                item.span,
+              )}
+              whileHover={{ scale: 0.98 }}
+              onClick={() => setSelectedIndex(index)}
             >
-              {imageItems.map((item, index) => (
-                <motion.div
-                  key={item.id}
-                  variants={itemVariants}
-                  className={cn(
-                    "group relative flex h-[22rem] md:h-[30rem] w-[16rem] md:w-full cursor-pointer items-end overflow-hidden rounded-2xl md:rounded-[2.5rem] border border-white/10 bg-white/5 p-6 transition-all duration-500 hover:border-primary/50",
-                    item.span,
-                  )}
-                  whileHover={{ scale: 0.98 }}
-                  onClick={() => setSelectedIndex(index)}
-                >
-                  <img
-                    src={item.url}
-                    alt="Work project"
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-80" />
+              <img
+                src={item.url}
+                alt="Work project"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-80" />
 
-                  <div className="absolute top-6 right-6 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <div className="w-10 h-10 rounded-full bg-primary/20 backdrop-blur-md flex items-center justify-center text-primary border border-primary/30">
-                      <X className="rotate-45" size={20} />
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
+              <div className="absolute top-6 right-6 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="w-10 h-10 rounded-full bg-primary/20 backdrop-blur-md flex items-center justify-center text-primary border border-primary/30">
+                  <X className="rotate-45" size={20} />
+                </div>
+              </div>
             </motion.div>
-          </motion.div>
-        </div>
-
-        <AnimatePresence>
-          {selectedIndex !== null && (
-            <ImageModal
-              items={imageItems}
-              currentIndex={selectedIndex}
-              onIndexChange={setSelectedIndex}
-              onClose={() => setSelectedIndex(null)}
-            />
-          )}
-        </AnimatePresence>
+          ))}
+        </motion.div>
       </div>
+
+      <AnimatePresence>
+        {selectedIndex !== null && (
+          <ImageModal
+            items={imageItems}
+            currentIndex={selectedIndex}
+            onIndexChange={setSelectedIndex}
+            onClose={() => setSelectedIndex(null)}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 };

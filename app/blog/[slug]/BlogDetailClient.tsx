@@ -51,7 +51,7 @@ export default function BlogDetailClient({ blog }: Props) {
   }, [lenis, blog.slug]);
 
   return (
-    <main className="bg-background text-white min-h-[85vh] pt-32 pb-16 md:pb-20 relative z-10 overflow-x-hidden px-4 sm:px-6 md:px-10">
+    <main className="bg-background text-white min-h-[85vh] pt-32 pb-16 md:pb-20 relative z-10 overflow-x-hidden px-6 md:px-12 w-full">
       <motion.div
         initial="hidden"
         animate="visible"
@@ -62,7 +62,7 @@ export default function BlogDetailClient({ blog }: Props) {
             transition: { staggerChildren: 0.15, delayChildren: 0.1 },
           },
         }}
-        className="max-w-4xl mx-auto bg-white/5 border border-white/10 rounded-2xl md:rounded-[3rem] p-6 sm:p-8 md:p-16 relative overflow-hidden"
+        className="max-w-5xl mx-auto bg-white/5 border border-white/10 rounded-2xl md:rounded-[3rem] p-6 sm:p-8 md:p-16 relative overflow-hidden"
       >
         <motion.div variants={itemVariants}>
           <button
@@ -88,7 +88,7 @@ export default function BlogDetailClient({ blog }: Props) {
           variants={headingVariants}
           className="flex flex-wrap items-center gap-3 md:gap-4 mb-6 md:mb-8"
         >
-          <span className="text-primary font-bold text-xs uppercase tracking-widest px-3 md:px-4 py-1.5 bg-primary/10 rounded-full">
+          <span className="text-primary font-medium text-xs uppercase tracking-widest px-3 md:px-4 py-1.5 bg-primary/10 rounded-full">
             {blog.category}
           </span>
           <span className="text-gray-500 font-mono text-sm">{blog.date}</span>
@@ -96,14 +96,14 @@ export default function BlogDetailClient({ blog }: Props) {
 
         <motion.h1
           variants={headingVariants}
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black text-white mb-8 md:mb-16 leading-[1.1] md:leading-[0.9] uppercase tracking-tighter"
+          className="text-2xl sm:text-3.5xl md:text-4.5xl lg:text-6.25xl font-medium text-white mb-8 md:mb-16 leading-[1.1] md:leading-[0.9] uppercase tracking-tighter"
         >
           {blog.title}
         </motion.h1>
 
         <motion.div
           variants={itemVariants}
-          className="text-gray-300 leading-relaxed text-base sm:text-lg max-w-4xl blog-content"
+          className="text-gray-300 leading-relaxed text-sm sm:text-base md:text-lg max-w-3xl blog-content font-normal"
         >
           {blog.fullContent}
         </motion.div>

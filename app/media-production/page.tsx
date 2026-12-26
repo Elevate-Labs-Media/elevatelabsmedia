@@ -64,15 +64,15 @@ export default function MediaProductionPage() {
         {/* Decorative Background Element */}
         <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-full max-w-4xl h-[600px] bg-[radial-gradient(ellipse_at_center,_rgba(171,221,55,0.15)_0%,_transparent_70%)] rounded-full -z-10 pointer-events-none" />
 
-        <section className="relative px-4 md:px-10 py-20 md:py-32 z-10 flex flex-col items-center justify-center min-h-[50vh]">
-          <div className="max-w-4xl mx-auto text-center">
+        <section className="relative px-6 md:px-12 py-20 md:py-32 z-10 flex flex-col items-center justify-center min-h-[50vh]">
+          <div className="max-w-5xl mx-auto text-center">
             <motion.h1
               variants={headingVariants}
               initial="hidden"
               animate="visible"
-              className="text-5xl sm:text-6xl md:text-8xl font-black mb-8 tracking-tighter leading-tight"
+              className="text-3xl sm:text-4xl md:text-5.5xl lg:text-6.5xl font-medium mb-8 tracking-tighter leading-tight"
             >
-              Media <span className="text-primary italic">Production</span>
+              Media <span className="text-primary font-normal italic">Production</span>
             </motion.h1>
 
             <motion.p
@@ -80,7 +80,7 @@ export default function MediaProductionPage() {
               initial="hidden"
               animate="visible"
               transition={{ delay: 0.4, duration: 0.8 }}
-              className="text-lg sm:text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed"
+              className="text-sm sm:text-base md:text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed font-normal"
             >
               We deliver high-quality visual storytelling through video,
               photography, and audio to engage, inform, and inspire your
@@ -89,8 +89,8 @@ export default function MediaProductionPage() {
           </div>
         </section>
 
-        <section className="px-4 md:px-10 pb-20 md:pb-32 bg-background border-t border-white/10 pt-20">
-          <div className="max-w-7xl mx-auto">
+        <section className="px-6 md:px-12 pb-20 md:pb-32 bg-background border-t border-white/10 pt-20">
+          <div className="max-w-5xl mx-auto">
             <motion.div
               variants={containerVariants}
               initial="hidden"
@@ -104,12 +104,12 @@ export default function MediaProductionPage() {
                   variants={itemVariants}
                   className="group p-8 md:p-10 rounded-[2.5rem] bg-white/5 border border-white/10 hover:border-primary/30 transition-all duration-300 relative overflow-hidden flex flex-col"
                 >
-                  <h3 className="text-2xl md:text-3xl font-bold mb-4 group-hover:text-primary transition-colors">
+                  <h3 className="text-lg md:text-xl font-semibold mb-3 group-hover:text-primary transition-colors">
                     {service.title}
                   </h3>
 
                   {/* Handling newlines for specifically formatted lists like Print Design */}
-                  <div className="text-gray-400 text-base md:text-lg leading-relaxed space-y-2">
+                  <div className="text-gray-400 text-sm md:text-base leading-relaxed space-y-2 font-normal">
                     {service.description.split("\n").map((line, idx) => {
                       if (line.startsWith(">")) {
                         return (

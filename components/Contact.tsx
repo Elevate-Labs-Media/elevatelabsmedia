@@ -69,7 +69,7 @@ const Contact = ({ defaultService = "" }: ContactProps) => {
           animate={{ opacity: 1, scale: 1 }}
           className="p-8 bg-primary/10 border border-primary text-center rounded-2xl"
         >
-          <h3 className="text-2xl font-bold text-primary mb-2">
+          <h3 className="text-2xl md:text-3xl font-semibold text-primary mb-2">
             Message Sent Successfully!
           </h3>
           <p className="text-white">
@@ -171,7 +171,7 @@ const Contact = ({ defaultService = "" }: ContactProps) => {
           <button
             disabled={isSubmitting}
             type="submit"
-            className="w-full py-4 bg-primary text-black font-bold text-lg rounded-lg hover:bg-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full py-4 md:py-5 bg-primary text-black font-semibold text-lg md:text-xl rounded-lg hover:bg-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSubmitting ? "SENDING..." : "SEND MESSAGE"}
           </button>

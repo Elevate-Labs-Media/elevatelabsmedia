@@ -142,11 +142,11 @@ const CareersPage = () => {
         {/* 1. Hero Section */}
         <section className="relative px-6 md:px-10 py-8 md:py-32 overflow-hidden z-10 flex flex-col items-center justify-center">
           <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-full max-w-4xl h-[600px] bg-[radial-gradient(ellipse_at_center,_rgba(171,221,55,0.15)_0%,_transparent_70%)] rounded-full -z-10 pointer-events-none" />
-          <div className="max-w-7xl mx-auto text-center">
+          <div className="max-w-5xl mx-auto text-center">
             <motion.span
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-block px-4 py-2 rounded-full border border-primary/20 bg-primary/5 text-primary text-sm font-bold tracking-widest uppercase mb-8"
+              className="inline-block px-4 py-2 rounded-full border border-primary/20 bg-primary/5 text-primary text-sm font-medium tracking-widest uppercase mb-8"
             >
               Careers at Elevate Labs
             </motion.span>
@@ -160,7 +160,7 @@ const CareersPage = () => {
               }}
               initial="hidden"
               animate="visible"
-              className="text-2xl sm:text-4xl md:text-6xl lg:text-7xl font-black mb-6 md:mb-8 leading-[1.3] md:leading-[1.1] tracking-tighter flex flex-wrap justify-center gap-x-1.5 sm:gap-x-2 md:gap-x-4 max-w-5xl mx-auto px-4"
+              className="text-xl sm:text-3xl md:text-4.5xl lg:text-6.25xl font-medium mb-6 md:mb-8 leading-[1.3] md:leading-[1.1] tracking-tighter flex flex-wrap justify-center gap-x-1.5 sm:gap-x-2 md:gap-x-4 max-w-5xl mx-auto px-4"
             >
               {[
                 "Are you",
@@ -176,7 +176,7 @@ const CareersPage = () => {
                 <motion.span
                   key={i}
                   variants={headingVariants}
-                  className={`inline-block ${word.toLowerCase() === "passionate" ? "text-primary italic" : ""}`}
+                  className={`inline-block ${word.toLowerCase() === "passionate" ? "text-primary font-normal italic" : ""}`}
                 >
                   {word}
                 </motion.span>
@@ -190,7 +190,7 @@ const CareersPage = () => {
                 ease: [0.16, 1, 0.3, 1],
                 delay: 0.3,
               }}
-              className="text-lg sm:text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-8 md:mb-12 leading-relaxed"
+              className="text-sm sm:text-base md:text-lg text-gray-400 max-w-2xl mx-auto mb-8 md:mb-12 leading-relaxed font-normal"
             >
               Join us in becoming a changemaker for brands.
             </motion.p>
@@ -205,7 +205,7 @@ const CareersPage = () => {
             >
               <a
                 href="#open-positions"
-                className="px-6 py-4 md:px-10 md:py-5 bg-primary text-black font-black rounded-full hover:scale-105 transition-all duration-300 shadow-xl shadow-primary/20 inline-flex items-center gap-2 md:gap-3 text-sm md:text-base"
+                className="px-6 py-4 md:px-10 md:py-5 bg-primary text-black font-semibold rounded-full hover:scale-105 transition-all duration-300 shadow-xl shadow-primary/20 inline-flex items-center gap-2 md:gap-3 text-sm md:text-base"
               >
                 View Open Positions
                 <ArrowRight className="w-5 h-5" />
@@ -221,7 +221,7 @@ const CareersPage = () => {
           transition={{ duration: 0.8 }}
           className="px-6 md:px-10 py-20 md:py-32 bg-black border-y border-white/10"
         >
-          <div className="max-w-7xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
@@ -231,10 +231,10 @@ const CareersPage = () => {
               >
                 <motion.h2
                   variants={headingVariants}
-                  className="text-2xl sm:text-3xl md:text-5xl font-black mb-6 md:mb-8 leading-tight tracking-tighter"
+                  className="text-xl sm:text-2.5xl md:text-3.5xl font-medium mb-6 md:mb-8 leading-tight tracking-tighter"
                 >
                   Digital Marketing Jobs <br />
-                  <span className="text-primary text-xl sm:text-2xl md:text-5xl leading-tight inline-block">
+                  <span className="text-primary text-base sm:text-lg md:text-2.5xl leading-tight inline-block font-normal">
                     Where Creativity Meets Performance
                   </span>
                 </motion.h2>
@@ -265,8 +265,8 @@ const CareersPage = () => {
                       <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
                         {item.icon}
                       </div>
-                      <h3 className="text-xl font-bold">{item.title}</h3>
-                      <p className="text-gray-400 text-sm">{item.text}</p>
+                      <h3 className="text-base md:text-lg font-medium">{item.title}</h3>
+                      <p className="text-gray-400 text-xs sm:text-sm md:text-base font-normal">{item.text}</p>
                     </div>
                   ))}
                 </div>
@@ -309,12 +309,12 @@ const CareersPage = () => {
             >
               <motion.h2
                 variants={headingVariants}
-                className="text-3xl md:text-5xl font-black mb-6 md:mb-10 tracking-tighter"
+                className="text-2.5xl md:text-3.5xl font-medium mb-6 md:mb-10 tracking-tighter"
               >
                 Life at
-                <span className="text-primary"> Elevate Labs</span>
+                <span className="text-primary font-normal"> Elevate Labs</span>
               </motion.h2>
-              <p className="text-lg md:text-xl text-gray-400 leading-relaxed italic">
+              <p className="text-sm sm:text-base md:text-lg text-gray-400 leading-relaxed italic font-normal">
                 &quot;We believe that the best work happens when creativity,
                 technical precision, and passion collide. At Elevate Labs, we&apos;re
                 not just a team; we&apos;re a collective of storytellers and
@@ -334,7 +334,7 @@ const CareersPage = () => {
           transition={{ duration: 0.8 }}
           className="px-4 md:px-10 pt-10 pb-20 md:pt-16 md:pb-20 bg-background"
         >
-          <div className="max-w-7xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             <motion.div
               variants={scrollVariants}
               initial="hidden"
@@ -344,11 +344,11 @@ const CareersPage = () => {
             >
               <motion.h2
                 variants={headingVariants}
-                className="text-3xl md:text-5xl font-black mb-4 tracking-tighter"
+                className="text-2.5xl md:text-3.5xl font-medium mb-4 tracking-tighter"
               >
                 Join Our Team
               </motion.h2>
-              <motion.p variants={itemVariants} className="text-gray-400">
+              <motion.p variants={itemVariants} className="text-gray-400 text-sm md:text-base font-normal">
                 Current opportunities to elevate your career.
               </motion.p>
             </motion.div>
@@ -368,7 +368,7 @@ const CareersPage = () => {
                   <div className="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-100 transition-opacity">
                     <ArrowRight className="w-6 h-6 text-primary -rotate-45" />
                   </div>
-                  <div className="flex gap-4 mb-6 text-xs font-bold uppercase tracking-widest text-primary">
+                  <div className="flex gap-4 mb-6 text-xs font-medium uppercase tracking-widest text-primary">
                     <span className="flex items-center gap-1">
                       <MapPin size={12} /> {job.location}
                     </span>
@@ -376,15 +376,15 @@ const CareersPage = () => {
                       <Clock size={12} /> {job.type}
                     </span>
                   </div>
-                  <h3 className="text-2xl font-bold mb-4 group-hover:text-primary transition-colors">
+                  <h3 className="text-lg md:text-xl font-medium mb-4 group-hover:text-primary transition-colors">
                     {job.title}
                   </h3>
-                  <p className="text-gray-400 text-sm mb-8 leading-relaxed">
+                  <p className="text-gray-400 text-sm md:text-base mb-8 leading-relaxed font-normal">
                     {job.description}
                   </p>
                   <a
                     href={`mailto:elevatelabsmedia@gmail.com?subject=Application for ${encodeURIComponent(job.title)}`}
-                    className="w-full py-4 rounded-xl border border-white/10 group-hover:bg-primary group-hover:text-black font-bold transition-all text-center block"
+                    className="w-full py-4 rounded-xl border border-white/10 group-hover:bg-primary group-hover:text-black font-semibold transition-all text-center block"
                   >
                     Apply Now
                   </a>
@@ -401,13 +401,13 @@ const CareersPage = () => {
             >
               <motion.h3
                 variants={headingVariants}
-                className="text-xl md:text-2xl font-bold mb-4"
+                className="text-lg md:text-xl font-semibold mb-4"
               >
                 Don&apos;t see a role that fits you?
               </motion.h3>
               <motion.p
                 variants={itemVariants}
-                className="text-gray-400 max-w-2xl mx-auto mb-8"
+                className="text-gray-400 text-sm md:text-base max-w-2xl mx-auto mb-8 font-normal"
               >
                 We&apos;re always looking for talented creatives, marketers,
                 designers, and innovators. Send us your CV and we&apos;ll get in
@@ -415,7 +415,7 @@ const CareersPage = () => {
               </motion.p>
               <a
                 href="mailto:elevatelabsmedia@gmail.com?subject=Talent Pool Application"
-                className="text-primary font-bold hover:underline inline-flex items-center gap-2"
+                className="text-primary font-medium hover:underline inline-flex items-center gap-2"
               >
                 Send Us Your CV <ArrowRight size={16} />
               </a>
@@ -424,7 +424,7 @@ const CareersPage = () => {
         </motion.section>
         {/* 5. Benefits */}
         <section className="px-4 md:px-10 py-20 md:py-32 bg-black">
-          <div className="max-w-7xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             <motion.div
               variants={scrollVariants}
               initial="hidden"
@@ -434,11 +434,11 @@ const CareersPage = () => {
             >
               <motion.h2
                 variants={headingVariants}
-                className="text-3xl md:text-5xl font-black mb-4 tracking-tighter"
+                className="text-2.5xl md:text-3.5xl font-medium mb-4 tracking-tighter"
               >
                 Why Build Your Career with Elevate Labs?
               </motion.h2>
-              <motion.p variants={itemVariants} className="text-gray-400">
+              <motion.p variants={itemVariants} className="text-gray-400 text-sm md:text-base font-normal">
                 Discover the benefits of joining our world-class digital
                 marketing agency.
               </motion.p>
@@ -460,8 +460,8 @@ const CareersPage = () => {
                     {benefit.icon}
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold mb-2">{benefit.title}</h3>
-                    <p className="text-gray-400 text-sm leading-relaxed">
+                    <h3 className="text-base md:text-lg font-medium mb-2">{benefit.title}</h3>
+                    <p className="text-gray-400 text-sm md:text-base leading-relaxed font-normal">
                       {benefit.desc}
                     </p>
                   </div>
@@ -481,13 +481,13 @@ const CareersPage = () => {
             >
               <motion.h2
                 variants={headingVariants}
-                className="text-3xl md:text-4xl font-black mb-4 tracking-tighter"
+                className="text-2xl md:text-3xl font-medium mb-4 tracking-tighter"
               >
                 Ready to Join the Team?
               </motion.h2>
               <motion.p
                 variants={itemVariants}
-                className="text-gray-400 mb-8 md:mb-10 max-w-xl mx-auto text-sm md:text-base"
+                className="text-gray-400 mb-8 md:mb-10 max-w-xl mx-auto text-xs sm:text-sm md:text-lg font-normal"
               >
                 We&apos;re always excited to meet talented individuals. Send your CV
                 and a brief introduction to our team.
@@ -495,7 +495,7 @@ const CareersPage = () => {
 
               <a
                 href="mailto:elevatelabsmedia@gmail.com"
-                className="inline-flex w-full sm:w-auto py-4 px-4 md:py-5 md:px-10 bg-primary text-black font-black rounded-2xl hover:scale-[1.02] active:scale-95 transition-all shadow-xl shadow-primary/20 items-center justify-center gap-2 md:gap-3 text-sm md:text-base break-words"
+                className="inline-flex w-full sm:w-auto py-4 px-4 md:py-5 md:px-10 bg-primary text-black font-semibold rounded-2xl hover:scale-[1.02] active:scale-95 transition-all shadow-xl shadow-primary/20 items-center justify-center gap-2 md:gap-3 text-sm md:text-base break-words"
               >
                 careers@elevatelabsmedia.ae
                 <Send size={20} className="shrink-0" />

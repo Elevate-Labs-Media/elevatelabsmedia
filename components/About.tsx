@@ -31,7 +31,7 @@ export default function About() {
       id="about"
       ref={heroRef}
     >
-      <div className="max-w-7xl mx-auto w-full">
+      <div className="max-w-5xl mx-auto w-full">
         <div className="relative mb-16">
           {/* Header with social icons */}
           <div className="flex justify-between items-center mb-8 w-full z-10">
@@ -119,8 +119,8 @@ export default function About() {
           </figure>
 
           {/* Decorative experience badge */}
-          <div className="absolute -bottom-6 left-12 bg-primary text-black px-6 py-3 rounded-2xl font-bold shadow-lg flex items-center gap-2">
-            <span className="text-2xl">10+</span>
+          <div className="absolute -bottom-6 left-12 bg-primary text-black px-6 py-3 rounded-2xl font-semibold shadow-lg flex items-center gap-2">
+            <span className="text-2.5xl font-semibold">10+</span>
             <span className="text-xs uppercase leading-tight">
               Years of
               <br />
@@ -138,13 +138,13 @@ export default function About() {
               viewport={{ once: true }}
               variants={revealVariants}
               custom={0}
-              className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black mb-10 tracking-tighter leading-[1.05] text-center w-full uppercase"
+              className="text-2.5xl sm:text-3.5xl md:text-5xl lg:text-6xl font-medium mb-10 tracking-tighter leading-[1.1] text-center w-full uppercase"
             >
               Storytelling? <br />
-              <span className="text-primary">Our Passion.</span>
+              <span className="text-primary font-normal">Our Passion.</span>
             </motion.h2>
 
-            <div className="space-y-4 text-gray-300 text-base md:text-lg leading-relaxed w-full">
+            <div className="space-y-4 text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-3xl mx-auto w-full font-normal">
               <motion.p
                 initial="hidden"
                 whileInView="visible"
@@ -203,7 +203,7 @@ export default function About() {
                   href="/elevate-labs-profile.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-10 py-5 bg-primary text-black font-bold uppercase tracking-widest rounded-full hover:scale-105 transition-all duration-300 shadow-xl shadow-primary/10"
+                  className="inline-flex items-center gap-2 px-10 py-5 bg-primary text-black font-semibold uppercase tracking-widest rounded-full hover:scale-105 transition-all duration-300 shadow-xl shadow-primary/10"
                 >
                   View Profile
                   <ArrowRight size={20} />
@@ -225,8 +225,10 @@ export default function About() {
             <div className="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center mb-6 border border-primary/30 group-hover:scale-110 transition-transform">
               <Target className="text-primary" size={24} />
             </div>
-            <h3 className="text-2xl font-bold text-white mb-4">Our Mission</h3>
-            <p className="text-gray-400 text-sm md:text-base leading-relaxed text-left">
+            <h3 className="text-lg md:text-xl font-semibold text-white mb-4">
+              Our Mission
+            </h3>
+            <p className="text-gray-400 text-sm md:text-base leading-relaxed text-left font-normal">
               Our mission is to empower businesses by transforming their ideas
               and vision into compelling digital and visual experiences. Through
               strategic creativity and innovative marketing solutions, we help
@@ -245,8 +247,10 @@ export default function About() {
             <div className="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center mb-6 border border-primary/30 group-hover:scale-110 transition-transform">
               <Eye className="text-primary" size={24} />
             </div>
-            <h3 className="text-2xl font-bold text-white mb-4">Our Vision</h3>
-            <p className="text-gray-400 text-sm md:text-base leading-relaxed text-left">
+            <h3 className="text-lg md:text-xl font-semibold text-white mb-4">
+              Our Vision
+            </h3>
+            <p className="text-gray-400 text-sm md:text-base leading-relaxed text-left font-normal">
               Our vision is to become a leading creative and marketing agency
               recognized for innovation, reliability, and excellence in
               advertising, branding, and multimedia production. We aim to set

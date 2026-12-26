@@ -102,11 +102,11 @@ const Services = () => {
       ref={container}
       className="py-12 md:py-20 px-6 md:px-12 services-section scroll-mt-24"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         <div className="mb-12 md:mb-16 text-center services-header">
-          <h2 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black mb-6 tracking-tighter leading-[1.05] uppercase">
+          <h2 className="text-2.5xl sm:text-3.5xl md:text-5xl lg:text-6xl font-medium mb-6 tracking-tighter leading-[1.1] uppercase">
             Expertise? <br />
-            <span className="text-primary">Our Services.</span>
+            <span className="text-primary font-normal">Our Services.</span>
           </h2>
         </div>
 
@@ -124,10 +124,10 @@ const Services = () => {
                 <div className="mb-6 text-primary group-hover:scale-110 transition-transform duration-300">
                   {service.icon}
                 </div>
-                <h3 className="text-2xl font-bold mb-3 group-hover:text-primary transition-colors text-glow">
+                <h3 className="text-lg md:text-xl font-semibold mb-3 group-hover:text-primary transition-colors text-glow">
                   {service.title}
                 </h3>
-                <p className="text-gray-400 group-hover:text-gray-300 transition-colors">
+                <p className="text-gray-400 group-hover:text-gray-300 transition-colors text-sm md:text-base leading-relaxed">
                   {service.description}
                 </p>
               </div>

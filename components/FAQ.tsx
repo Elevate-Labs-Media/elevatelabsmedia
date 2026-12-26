@@ -34,7 +34,7 @@ const faqs = [
 const FAQ = () => {
   return (
     <section id="faq" className="py-20 md:py-32 px-6 md:px-12 scroll-mt-12">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30, filter: "blur(12px)" }}
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -45,11 +45,11 @@ const FAQ = () => {
           <div className="inline-block px-4 py-1.5 mb-6 text-xs font-mono text-primary border border-primary/30 rounded-full bg-accent/10 backdrop-blur-sm tracking-wider uppercase">
             ✱ FAQ
           </div>
-          <h2 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black mb-8 tracking-tighter leading-[0.9] uppercase">
+          <h2 className="text-2.5xl sm:text-3.5xl md:text-5xl lg:text-6xl font-medium mb-8 tracking-tighter leading-[1.1] sm:leading-[0.9] uppercase">
             Curious? <br />
-            <span className="text-primary italic">We&apos;ve got you.</span>
+            <span className="text-primary font-normal italic">We&apos;ve got you.</span>
           </h2>
-          <p className="text-base md:text-xl lg:text-2xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base md:text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed font-normal">
             Everything you need to know about scaling your brand with the{" "}
             <strong>best marketing agency in UAE</strong>.
           </p>

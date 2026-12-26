@@ -24,7 +24,7 @@ const AccordionItem = ({
         className="w-full py-5 md:py-8 flex items-center justify-between text-left group gap-4"
       >
         <span
-          className={`text-base md:text-xl font-bold transition-colors leading-tight ${
+          className={`text-sm sm:text-base md:text-lg font-medium transition-colors leading-tight ${
             isOpen
               ? "text-primary placeholder-green-400"
               : "text-white group-hover:text-primary"
@@ -55,7 +55,7 @@ const AccordionItem = ({
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="overflow-hidden"
           >
-            <p className="pb-8 text-gray-400 leading-relaxed text-sm md:text-lg max-w-2xl">
+            <p className="pb-8 text-gray-400 leading-relaxed text-xs sm:text-sm md:text-base max-w-2xl">
               {answer}
             </p>
           </motion.div>

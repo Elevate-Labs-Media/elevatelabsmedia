@@ -9,7 +9,6 @@ import Work from "@/components/Work";
 import FAQ from "@/components/FAQ";
 import Blog from "@/components/Blog";
 import ContactSection from "@/components/ContactSection";
-import TopographicBackground from "@/components/TopographicBackground";
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
@@ -47,7 +46,7 @@ export default function HomeClient() {
         );
       });
     },
-    { scope: container, dependencies: [] }
+    { scope: container, dependencies: [] },
   );
 
   useEffect(() => {
@@ -67,8 +66,7 @@ export default function HomeClient() {
   }, [pathname, lenis]);
 
   return (
-    <main ref={container} className="relative min-h-screen bg-black">
-      <TopographicBackground />
+    <main ref={container} className="relative min-h-screen bg-[#111111]">
       <div className="relative z-10">
         <section id="hero" className="bg-dark-1">
           <Hero />
