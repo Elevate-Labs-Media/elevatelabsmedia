@@ -68,7 +68,7 @@ export default function Hero() {
   return (
     <section
       ref={container}
-      className="relative flex min-h-[92svh] w-full items-end overflow-hidden bg-[#111111] sm:min-h-[100svh] sm:items-center"
+      className="relative flex min-h-[80svh] w-full items-center overflow-hidden bg-[#111111] sm:min-h-[100svh]"
     >
       {/* WebGL particle field */}
       <div className="absolute inset-0 z-0" aria-hidden="true">
@@ -88,7 +88,7 @@ export default function Hero() {
                    h-[260px] w-[min(1100px,96vw)] rounded-full bg-primary/[0.07] blur-[150px] pointer-events-none"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-14 pt-32 md:px-10 md:py-28 lg:py-32">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-12 pt-28 md:px-10 md:py-28 lg:py-32">
         {/* Eyebrow carries the primary local keyword */}
         <p className="hero-eyebrow mb-6 flex items-start gap-3 text-[10px] font-medium uppercase leading-[1.5] tracking-[0.14em] text-gray-400 sm:mb-7 sm:items-center sm:text-xs sm:tracking-[0.22em]">
           <span className="mt-[0.45em] inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-primary shadow-[0_0_12px_rgba(166,198,58,0.9)] sm:mt-0" />
