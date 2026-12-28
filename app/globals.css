@@ -8,42 +8,71 @@
 @source "../lib/**/*.{ts,tsx,mdx}";
 
 @theme {
-  --color-background: #111111;
+  /* ---- Surfaces. Three steps only, so depth stays legible. ---- */
+  --color-background: #111111;   /* brand Deep Black */
   --color-foreground: #ffffff;
-  
-  --font-sans: var(--font-poppins), "Helvetica Neue", Arial, sans-serif;
-  --font-display: var(--font-poppins), "Helvetica Neue", Arial, sans-serif;
-  --font-body: var(--font-montserrat), "Helvetica Neue", Arial, sans-serif;
-  
-  /* Background Variants */
-  --bg-dark-1: #111111;
-  --bg-dark-2: #1a1a1a;
-  
-  /* Brand Colors */
-  --color-primary: #A6C63A; /* Elevate Green */
-  --color-primary-glow: rgba(166, 198, 58, 0.15);
-  --color-secondary: #e7e8e8; /* Submark Light Grey */
-  --color-accent: #2d2d2d;
-  --color-accent-teal: #00D9FF; /* Electric Teal */
-  --color-accent-gold: #FFB703; /* Warm Gold */
-  --color-success: #FFB703; /* Success States */
-  
-  /* Glassmorphism Utilities */
-  --glass-bg: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-blur: blur(16px);
-  
-  /* Animation Utilities */
-  --animate-float: float 6s ease-in-out infinite;
+  --color-ink: #0a0a0a;          /* deeper layer for contrast sections */
+  --color-surface: #161616;
+
+  /* ---- ONE accent. Teal and gold deliberately removed. ---- */
+  --color-primary: #a6c63a;      /* Elevate Green */
+  --color-primary-dim: #7f9a2c;
+  --color-primary-glow: rgba(166, 198, 58, 0.16);
+
+  /* ---- Text ---- */
+  --color-muted: #8c8c8c;
+  --color-faint: #5c5c5c;
+  --color-line: rgba(255, 255, 255, 0.09);
+
+  --font-sans: var(--font-display), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-display), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, "SF Mono", monospace;
+
   --animate-scroll-cue: scroll-cue 2.2s cubic-bezier(0.76, 0, 0.24, 1) infinite;
   --animate-marquee: marquee 38s linear infinite;
-  --animate-shimmer: shimmer 2s linear infinite;
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-20px); }
+/* ============================================================
+   TYPE SCALE — six steps, nothing in between.
+   Use these classes instead of arbitrary text-[14.5px] values.
+   ============================================================ */
+.t-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;              /* 11px */
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
+
+.t-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;                /* 12px */
+  letter-spacing: 0.08em;
+}
+
+.t-body-sm { font-size: 0.875rem; line-height: 1.65; }   /* 14px */
+.t-body    { font-size: 1rem;     line-height: 1.7;  }   /* 16px */
+.t-lead    { font-size: 1.25rem;  line-height: 1.5;  }   /* 20px */
+
+.t-h2 {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+.t-display {
+  font-size: clamp(2.75rem, 8.5vw, 7rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+
+/* Hairline rule used to separate editorial rows */
+.rule { border-top: 1px solid var(--color-line); }
+
+/* Masked line reveal — the wrapper clips, the child animates */
+.reveal-mask { overflow: hidden; display: block; }
 
 @keyframes scroll-cue {
   0%   { transform: translateY(-100%); }
@@ -55,97 +84,33 @@
   to   { transform: translateX(-50%); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-.glass {
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-}
-
-.glass-hover {
-  transition: all 0.3s ease;
-}
-
-.glass-hover:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 8px 32px 0 var(--color-primary-glow);
-}
-
-.text-glow {
-  text-shadow: 0 0 10px var(--color-primary-glow);
-}
-
-.shimmer {
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.1),
-    transparent
-  );
-  background-size: 200% 100%;
-  animation: var(--animate-shimmer);
-}
-
 /* Lenis Smooth Scroll */
-html.lenis, body.lenis {
-  height: auto;
-}
+html.lenis, body.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-scrolling iframe { pointer-events: none; }
 
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
-.lenis.lenis-scrolling iframe {
-  pointer-events: none;
-}
-
-/* Global Reset */
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Selection */
 ::selection {
   background-color: var(--color-primary);
   color: #000000;
 }
 
-/* Keyboard Accessibility — Focus Visible */
 *:focus-visible {
   outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-/* Respect reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -154,21 +119,3 @@ body {
     scroll-behavior: auto !important;
   }
 }
-
-/* Project Cards Responsive Height */
-.project-card {
-  height: 280px !important;
-}
-
-@media (min-width: 640px) {
-  .project-card {
-    height: 360px !important;
-  }
-}
-
-@media (min-width: 1024px) {
-  .project-card {
-    height: 450px !important;
-  }
-}
-

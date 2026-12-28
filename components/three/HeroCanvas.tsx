@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import ParticleField from "./ParticleField";
+import TerrainScene from "./TerrainScene";
 
 /**
  * WebGL backdrop for the hero.
@@ -11,7 +11,8 @@ import ParticleField from "./ParticleField";
  */
 export default function HeroCanvas() {
   const [ready, setReady] = useState(false);
-  const [count, setCount] = useState(9000);
+  const [segments, setSegments] = useState(150);
+  const [dust, setDust] = useState(900);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [supported, setSupported] = useState(true);
 
@@ -31,8 +32,11 @@ export default function HeroCanvas() {
     setMotion();
     motionQuery.addEventListener("change", setMotion);
 
-    const sizeFor = (w: number) => (w < 640 ? 3200 : w < 1024 ? 5500 : 9000);
-    const onResize = () => setCount(sizeFor(window.innerWidth));
+    const onResize = () => {
+      const w = window.innerWidth;
+      setSegments(w < 640 ? 70 : w < 1024 ? 110 : 150);
+      setDust(w < 640 ? 320 : w < 1024 ? 600 : 900);
+    };
     onResize();
     window.addEventListener("resize", onResize);
 
@@ -48,7 +52,7 @@ export default function HeroCanvas() {
   return (
     <Canvas
       className="!absolute inset-0"
-      camera={{ position: [0, 0, 11], fov: 48, near: 0.1, far: 100 }}
+      camera={{ position: [0, 2.6, 9], fov: 55, near: 0.1, far: 120 }}
       dpr={[1, 2]}
       gl={{
         antialias: false,
@@ -60,7 +64,7 @@ export default function HeroCanvas() {
       style={{ pointerEvents: "none" }}
     >
       <Suspense fallback={null}>
-        <ParticleField count={count} reducedMotion={reducedMotion} />
+        <TerrainScene segments={segments} dust={dust} reducedMotion={reducedMotion} />
       </Suspense>
     </Canvas>
   );

@@ -83,12 +83,12 @@ export default function Hero() {
       <div
         aria-hidden="true"
         className="absolute inset-0 z-[1] pointer-events-none
-                   bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(17,17,17,0.55)_55%,#111111_92%)]"
+                   bg-[linear-gradient(to_right,#111111_0%,rgba(17,17,17,0.72)_38%,transparent_72%)]"
       />
       <div
         aria-hidden="true"
-        className="absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2 z-[1]
-                   h-[380px] w-[min(900px,92vw)] rounded-full bg-primary/10 blur-[150px] pointer-events-none"
+        className="absolute left-1/2 bottom-0 -translate-x-1/2 z-[1]
+                   h-[260px] w-[min(1100px,96vw)] rounded-full bg-primary/[0.07] blur-[150px] pointer-events-none"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-28 md:px-10 lg:py-32">
