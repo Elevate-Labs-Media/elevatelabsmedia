@@ -13,7 +13,6 @@ const LINKS = [
   { name: "Work", href: "/work" },
   { name: "About", href: "/about" },
   { name: "Insights", href: "/blog" },
-  { name: "Careers", href: "/careers" },
 ];
 
 export default function Navigation() {
