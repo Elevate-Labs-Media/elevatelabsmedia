@@ -85,8 +85,10 @@
 /* Secondary is a link, not a box — it stops competing with the primary */
 .btn-quiet {
   color: #ffffff;
-  padding: 0.9rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  /* tight bottom padding so the rule reads as an underline, not a stray line.
+     The flex parent centres it against the taller primary button. */
+  padding: 0.25rem 0 0.3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 0;
 }
 .btn-quiet:hover {

@@ -68,7 +68,7 @@ export default function Hero() {
   return (
     <section
       ref={container}
-      className="relative flex min-h-[92svh] w-full items-center overflow-hidden bg-[#111111] sm:min-h-[100svh]"
+      className="relative flex min-h-[92svh] w-full items-end overflow-hidden bg-[#111111] sm:min-h-[100svh] sm:items-center"
     >
       {/* WebGL particle field */}
       <div className="absolute inset-0 z-0" aria-hidden="true">
@@ -88,7 +88,7 @@ export default function Hero() {
                    h-[260px] w-[min(1100px,96vw)] rounded-full bg-primary/[0.07] blur-[150px] pointer-events-none"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-20 md:px-10 md:py-28 lg:py-32">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-14 pt-32 md:px-10 md:py-28 lg:py-32">
         {/* Eyebrow carries the primary local keyword */}
         <p className="hero-eyebrow mb-6 flex items-start gap-3 text-[10px] font-medium uppercase leading-[1.5] tracking-[0.14em] text-gray-400 sm:mb-7 sm:items-center sm:text-xs sm:tracking-[0.22em]">
           <span className="mt-[0.45em] inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-primary shadow-[0_0_12px_rgba(166,198,58,0.9)] sm:mt-0" />
@@ -132,11 +132,11 @@ export default function Hero() {
         </div>
 
         {/* Capability proof — deliberately no invented counts or years */}
-        <ul className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/[0.07] pt-6 sm:mt-14 sm:gap-x-7 sm:pt-7">
+        <ul className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/[0.09] pt-5 sm:mt-14 sm:gap-x-7 sm:pt-7">
           {PROOF.map((item, i) => (
             <li
               key={item}
-              className="hero-proof-item flex items-center gap-5 font-mono text-[10.5px] uppercase tracking-[0.13em] text-faint sm:text-[11px]"
+              className="hero-proof-item flex items-center gap-5 font-mono text-[10.5px] uppercase tracking-[0.13em] text-muted sm:text-[11px]"
             >
               {i > 0 && <span aria-hidden className="hidden h-3 w-px bg-white/12 sm:block" />}
               {item}
