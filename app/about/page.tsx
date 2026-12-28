@@ -55,7 +55,7 @@ export default function AboutPage() {
       <WhyUs />
 
       {/* Closing CTA */}
-      <section className="relative overflow-hidden bg-[#111111] px-6 py-24 md:px-10 lg:py-32">
+      <section className="relative overflow-hidden bg-[#111111] px-6 py-20 md:px-10 md:py-24 lg:py-32">
         <div className="relative mx-auto max-w-4xl text-center">
           <h2 className="text-3xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
             See the work before

@@ -65,11 +65,11 @@ export default function Services() {
     <section
       ref={container}
       id="services"
-      className="relative w-full scroll-mt-24 bg-ink px-6 py-28 md:px-10 lg:py-40"
+      className="relative w-full scroll-mt-24 bg-ink px-6 py-20 md:px-10 md:py-28 lg:py-40"
     >
       <div className="mx-auto max-w-6xl">
         {/* Header */}
-        <div className="mb-20 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <div className="mb-12 flex flex-col gap-6 md:mb-20 md:flex-row md:items-end md:justify-between md:gap-8">
           <div>
             <p className="t-label mb-7 text-faint">
               <span className="text-primary">02</span>
@@ -99,8 +99,8 @@ export default function Services() {
               href={`/services/${service.slug}`}
               onMouseEnter={() => setActive(i)}
               onMouseLeave={() => setActive(null)}
-              className="sv-row group relative flex items-baseline gap-6 border-b border-[var(--color-line)]
-                         py-8 transition-colors duration-500 sm:gap-10 lg:py-10"
+              className="sv-row group relative flex items-start gap-4 border-b border-[var(--color-line)]
+                         py-7 transition-colors duration-500 sm:gap-10 lg:items-baseline lg:py-10"
             >
               {/* Accent wash that sweeps in from the left on hover */}
               <span
@@ -110,17 +110,21 @@ export default function Services() {
                            duration-600 ease-out group-hover:scale-x-100 md:-left-10 md:-right-10"
               />
 
-              <span className="t-mono relative shrink-0 text-faint transition-colors duration-400 group-hover:text-primary">
+              <span className="t-mono relative mt-[0.5em] shrink-0 text-faint transition-colors duration-400 group-hover:text-primary lg:mt-0">
                 {service.no}
               </span>
 
               <span className="relative flex-1">
                 <span
-                  className="block text-[1.6rem] font-semibold leading-[1.1] tracking-tight text-white
+                  className="block text-[1.4rem] font-semibold leading-[1.15] tracking-tight text-white
                              transition-transform duration-500 ease-out group-hover:translate-x-2
-                             sm:text-[2.1rem] lg:text-[2.6rem]"
+                             sm:text-[2.1rem] sm:leading-[1.1] lg:text-[2.6rem]"
                 >
                   {service.title}
+                </span>
+                {/* On a phone the tagline sits under the title instead of being dropped */}
+                <span className="mt-2 block text-[13px] leading-snug text-muted lg:hidden">
+                  {service.tagline}
                 </span>
               </span>
 
@@ -129,8 +133,8 @@ export default function Services() {
               </span>
 
               <ArrowUpRight
-                className="relative h-6 w-6 shrink-0 text-faint transition-all duration-500
-                           group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-primary"
+                className="relative mt-1 h-5 w-5 shrink-0 text-faint transition-all duration-500
+                           group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-primary sm:h-6 sm:w-6 lg:mt-0"
                 strokeWidth={1.3}
               />
             </Link>

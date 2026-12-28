@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import TerrainScene from "./TerrainScene";
+import ParticleField from "./ParticleField";
 
 /**
  * WebGL backdrop for the hero.
@@ -13,6 +14,7 @@ export default function HeroCanvas() {
   const [ready, setReady] = useState(false);
   const [segments, setSegments] = useState(150);
   const [dust, setDust] = useState(900);
+  const [motes, setMotes] = useState(1400);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [supported, setSupported] = useState(true);
 
@@ -36,6 +38,7 @@ export default function HeroCanvas() {
       const w = window.innerWidth;
       setSegments(w < 640 ? 70 : w < 1024 ? 110 : 150);
       setDust(w < 640 ? 320 : w < 1024 ? 600 : 900);
+      setMotes(w < 640 ? 520 : w < 1024 ? 950 : 1400);
     };
     onResize();
     window.addEventListener("resize", onResize);
@@ -65,6 +68,7 @@ export default function HeroCanvas() {
     >
       <Suspense fallback={null}>
         <TerrainScene segments={segments} dust={dust} reducedMotion={reducedMotion} />
+        <ParticleField count={motes} reducedMotion={reducedMotion} />
       </Suspense>
     </Canvas>
   );

@@ -183,7 +183,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
       </section>
 
       {/* ---------- Deliverables ---------- */}
-      <section className="bg-ink px-6 py-28 md:px-10 lg:py-40" style={{ perspective: "1600px" }}>
+      <section className="bg-ink px-6 py-20 md:px-10 md:py-28 lg:py-40" style={{ perspective: "1600px" }}>
         <div className="mx-auto max-w-6xl">
           <div className="mb-14 max-w-2xl">
             <h2 className="sd-reveal t-h2 text-white">
@@ -214,7 +214,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
       </section>
 
       {/* ---------- Outcomes ---------- */}
-      <section className="px-6 py-28 md:px-10 lg:py-40">
+      <section className="px-6 py-20 md:px-10 md:py-28 lg:py-40">
         <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
             <h2 className="sd-reveal t-h2 text-white">
@@ -239,7 +239,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
       </section>
 
       {/* ---------- Other services ---------- */}
-      <section className="bg-ink px-6 py-28 md:px-10 lg:py-36">
+      <section className="bg-ink px-6 py-20 md:px-10 md:py-28 lg:py-36">
         <div className="mx-auto max-w-6xl">
           <h2 className="sd-reveal t-h2 mb-10 text-white">
             Other things we do
@@ -263,7 +263,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
       </section>
 
       {/* ---------- CTA ---------- */}
-      <section className="px-6 py-28 md:px-10 lg:py-40">
+      <section className="px-6 py-20 md:px-10 md:py-28 lg:py-40">
         <div className="mx-auto max-w-4xl text-center">
           <h2 className="sd-reveal t-h2 text-white">
             See the work before

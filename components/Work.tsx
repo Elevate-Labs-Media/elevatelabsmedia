@@ -70,10 +70,10 @@ export default function Work() {
     <section
       ref={container}
       id="work"
-      className="relative w-full scroll-mt-24 bg-background px-6 py-28 md:px-10 lg:py-40"
+      className="relative w-full scroll-mt-24 bg-background px-6 py-20 md:px-10 md:py-28 lg:py-40"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-20 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <div className="mb-12 md:mb-20 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="t-label mb-7 text-faint">
               <span className="text-primary">04</span>

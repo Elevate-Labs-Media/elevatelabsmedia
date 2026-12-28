@@ -37,7 +37,7 @@ const Blog = () => {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4 }}
         >
-          <div id="blog-header" className="mb-16 text-center">
+          <div id="blog-header" className="mb-11 md:mb-16 text-center">
             <div className="inline-block px-4 py-1.5 mb-6 text-xs font-mono text-primary border border-primary/30 rounded-full bg-accent/10 backdrop-blur-sm tracking-wider uppercase">
               ✱ Latest Insights
             </div>

@@ -83,7 +83,8 @@ export default function Hero() {
       <div
         aria-hidden="true"
         className="absolute inset-0 z-[1] pointer-events-none
-                   bg-[linear-gradient(to_right,#111111_0%,rgba(17,17,17,0.72)_38%,transparent_72%)]"
+                   bg-[linear-gradient(to_bottom,rgba(17,17,17,0.35)_0%,rgba(17,17,17,0.82)_42%,#111111_78%)]
+                   md:bg-[linear-gradient(to_right,#111111_0%,rgba(17,17,17,0.72)_38%,transparent_72%)]"
       />
       <div
         aria-hidden="true"
@@ -91,14 +92,14 @@ export default function Hero() {
                    h-[260px] w-[min(1100px,96vw)] rounded-full bg-primary/[0.07] blur-[150px] pointer-events-none"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-28 md:px-10 lg:py-32">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-24 md:px-10 md:py-28 lg:py-32">
         {/* Eyebrow carries the primary local keyword */}
-        <p className="hero-eyebrow mb-7 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gray-400 sm:text-xs">
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_12px_rgba(166,198,58,0.9)]" />
+        <p className="hero-eyebrow mb-6 flex items-start gap-3 text-[10px] font-medium uppercase leading-[1.5] tracking-[0.14em] text-gray-400 sm:mb-7 sm:items-center sm:text-xs sm:tracking-[0.22em]">
+          <span className="mt-[0.45em] inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-primary shadow-[0_0_12px_rgba(166,198,58,0.9)] sm:mt-0" />
           AI-Integrated Digital Marketing Agency in Abu Dhabi
         </p>
 
-        <h1 className="max-w-4xl text-[2.6rem] font-extrabold leading-[0.95] tracking-tight text-white sm:text-6xl md:text-7xl lg:text-[5.1rem]">
+        <h1 className="max-w-4xl text-[2.15rem] font-extrabold leading-[1.04] tracking-[-0.02em] text-white xs:text-[2.5rem] sm:text-[3.4rem] sm:leading-[0.98] sm:tracking-tight md:text-6xl md:leading-[0.95] lg:text-[5.1rem]">
           {TITLE_LINES.map((line, li) => (
             <span key={li} className="block overflow-hidden pb-[0.12em]">
               {line.map((word, wi) => (
@@ -115,16 +116,16 @@ export default function Hero() {
           ))}
         </h1>
 
-        <p className="hero-desc mt-7 max-w-xl text-base leading-relaxed text-gray-400 sm:text-lg">
+        <p className="hero-desc mt-6 max-w-xl text-[15px] leading-[1.62] text-gray-400 sm:mt-7 sm:text-lg sm:leading-relaxed">
           Strategy, content and campaigns made entirely in&nbsp;house — planned,
           shot, edited and launched under one roof. No agency hand-offs, no
           outsourced production, no waiting.
         </p>
 
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-stretch gap-3 sm:mt-10 sm:flex-row sm:items-center">
           <Link
             href="/contact"
-            className="hero-cta group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4
+            className="hero-cta group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 sm:px-7 sm:py-4
                        text-sm font-semibold text-black shadow-[0_8px_30px_rgba(166,198,58,0.25)]
                        transition-all duration-300 hover:scale-[1.03] hover:bg-white
                        focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -136,7 +137,7 @@ export default function Hero() {
           <Link
             href="/work"
             className="hero-cta group inline-flex items-center justify-center gap-2 rounded-full border border-white/15
-                       bg-white/[0.03] px-7 py-4 text-sm font-semibold text-white backdrop-blur-sm
+                       bg-white/[0.03] px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm sm:px-7 sm:py-4
                        transition-all duration-300 hover:border-primary/50 hover:bg-white/[0.07]
                        focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
@@ -146,7 +147,7 @@ export default function Hero() {
         </div>
 
         {/* Capability proof — deliberately no invented counts or years */}
-        <ul className="mt-12 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/[0.07] pt-7">
+        <ul className="mt-9 flex flex-col flex-wrap gap-x-7 gap-y-2.5 border-t border-white/[0.07] pt-6 sm:mt-12 sm:flex-row sm:gap-y-3 sm:pt-7">
           {PROOF.map((item) => (
             <li
               key={item}

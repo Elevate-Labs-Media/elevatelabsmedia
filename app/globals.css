@@ -8,6 +8,7 @@
 @source "../lib/**/*.{ts,tsx,mdx}";
 
 @theme {
+  --breakpoint-xs: 23.75rem;
   /* ---- Surfaces. Three steps only, so depth stays legible. ---- */
   --color-background: #111111;   /* brand Deep Black */
   --color-foreground: #ffffff;
@@ -52,20 +53,37 @@
 
 .t-body-sm { font-size: 0.875rem; line-height: 1.65; }   /* 14px */
 .t-body    { font-size: 1rem;     line-height: 1.7;  }   /* 16px */
-.t-lead    { font-size: 1.25rem;  line-height: 1.5;  }   /* 20px */
 
+/* Fluid from 15px on a phone to 20px on a desktop */
+.t-lead {
+  font-size: clamp(0.9375rem, 0.82rem + 0.5vw, 1.25rem);
+  line-height: 1.6;
+}
+
+/* Display sizes need looser leading and softer tracking at small widths:
+   a -0.035em headline set at 0.92 leading only works once it is large. */
 .t-h2 {
-  font-size: clamp(2.25rem, 5vw, 3.75rem);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.75rem, 1.15rem + 2.6vw, 3.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
   font-weight: 700;
 }
 
 .t-display {
-  font-size: clamp(2.75rem, 8.5vw, 7rem);
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.05rem, 1.2rem + 4.2vw, 7rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
   font-weight: 700;
+}
+
+@media (min-width: 640px) {
+  .t-h2      { line-height: 1.05; letter-spacing: -0.022em; }
+  .t-display { line-height: 0.97; letter-spacing: -0.028em; }
+}
+
+@media (min-width: 1024px) {
+  .t-h2      { line-height: 1.02; letter-spacing: -0.025em; }
+  .t-display { line-height: 0.92; letter-spacing: -0.035em; }
 }
 
 /* Hairline rule used to separate editorial rows */

@@ -65,7 +65,7 @@ export default function ContactSection() {
     <section
       ref={container}
       id="contact"
-      className="relative w-full scroll-mt-24 overflow-hidden bg-[#111111] px-6 py-24 md:px-10 lg:py-32"
+      className="relative w-full scroll-mt-24 overflow-hidden bg-[#111111] px-6 py-20 md:px-10 md:py-24 lg:py-32"
     >
       <div
         aria-hidden="true"

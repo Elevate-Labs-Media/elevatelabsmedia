@@ -56,7 +56,7 @@ export default function About() {
     <section
       ref={container}
       id="about"
-      className="relative w-full scroll-mt-24 bg-[#111111] px-6 py-24 md:px-10 lg:py-32"
+      className="relative w-full scroll-mt-24 bg-[#111111] px-6 py-20 md:px-10 md:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-6xl">
         <div className="mb-14 flex items-center justify-between gap-6">
