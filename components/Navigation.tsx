@@ -59,11 +59,11 @@ export default function Navigation() {
         >
           <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Elevate Labs home">
             <Image
-              src="/logo-mark.svg"
+              src="/logo-submark.png"
               alt=""
-              width={30}
-              height={30}
-              className="h-[26px] w-[26px]"
+              width={96}
+              height={96}
+              className="h-[26px] w-[26px] object-contain"
               priority
             />
             <span className="hidden text-[15px] font-bold tracking-tight text-white sm:block">
