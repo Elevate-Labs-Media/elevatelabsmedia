@@ -1,186 +1,166 @@
 import Link from "next/link";
+import Image from "next/image";
+import { Mail, Phone, MapPin } from "lucide-react";
+import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa6";
 import { NAV_LINKS } from "@/lib/constants";
 import { SERVICES } from "@/lib/services";
-import { Twitter, Linkedin, Instagram, Mail, Phone, MapPin } from "lucide-react";
 
-const Footer = () => {
+const SOCIALS = [
+  {
+    href: "https://www.facebook.com/share/1butHop65C/?mibextid=wwXIfr",
+    label: "Elevate Labs on Facebook",
+    Icon: FaFacebookF,
+  },
+  {
+    href: "https://www.linkedin.com/company/elevate-labs-media/about/?viewAsMember=true",
+    label: "Elevate Labs on LinkedIn",
+    Icon: FaLinkedinIn,
+  },
+  {
+    href: "https://www.instagram.com/elevatelabsmedia?igsh=cmR1bHVqOWVmempk",
+    label: "Elevate Labs on Instagram",
+    Icon: FaInstagram,
+  },
+];
+
+/** One shared heading treatment so every column's baseline lines up. */
+const columnHeading =
+  "mb-7 h-5 text-[12px] font-semibold uppercase tracking-[0.16em] text-white";
+
+const linkClass =
+  "block text-[14px] leading-6 text-gray-400 transition-colors hover:text-primary";
+
+export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-background pt-20 pb-10 text-gray-400 px-6 md:px-12 w-full">
-      <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
-        {/* Brand Column */}
-        <div>
-          <Link href="/" className="group block">
-            <h2 className="text-xl md:text-2xl font-medium text-white mb-6 group-hover:text-primary transition-colors">
+    <footer className="w-full border-t border-white/[0.08] bg-background px-6 pb-10 pt-20 text-gray-400 md:px-10">
+      {/* Same container and padding as every section above, so the columns
+          line up with the nav and page content rather than sitting narrower. */}
+      <div className="mx-auto grid max-w-6xl grid-cols-12 gap-x-8 gap-y-12 pb-14">
+        {/* Brand */}
+        <div className="col-span-12 lg:col-span-3">
+          <Link
+            href="/"
+            className="group mb-7 flex h-5 items-center gap-2.5"
+            aria-label="Elevate Labs home"
+          >
+            <Image
+              src="/logo-submark.png"
+              alt=""
+              width={96}
+              height={96}
+              className="h-5 w-5 object-contain"
+            />
+            <span className="text-[15px] font-bold tracking-tight text-white transition-colors group-hover:text-primary">
               Elevate Labs
-            </h2>
-            <p className="text-sm md:text-base mb-6 leading-relaxed group-hover:text-gray-300 transition-colors font-normal">
-              Elevating brands beyond expectations.
-            </p>
+            </span>
           </Link>
-          <div className="flex gap-4">
-            <a
-              href="https://www.facebook.com/share/1butHop65C/?mibextid=wwXIfr"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Facebook"
-              className="text-white hover:text-primary transition-colors p-2 bg-white/5 rounded-full hover:bg-white/10"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="20"
-                height="20"
-                stroke="currentColor"
-                strokeWidth="2"
-                fill="none"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-              </svg>
-            </a>
-            <a
-              href="https://www.linkedin.com/company/elevate-labs-media/about/?viewAsMember=true"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="text-white hover:text-primary transition-colors p-2 bg-white/5 rounded-full hover:bg-white/10"
-            >
-              <Linkedin size={20} />
-            </a>
-            <a
-              href="https://www.instagram.com/elevatelabsmedia?igsh=cmR1bHVqOWVmempk"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="text-white hover:text-primary transition-colors p-2 bg-white/5 rounded-full hover:bg-white/10"
-            >
-              <Instagram size={20} />
-            </a>
-            <a
-              href="mailto:info@elevatelabsmedia.ae"
-              aria-label="Email"
-              className="text-white hover:text-primary transition-colors p-2 bg-white/5 rounded-full hover:bg-white/10"
-            >
-              <Mail size={20} />
-            </a>
-          </div>
-        </div>
 
-        {/* Navigation Column */}
-        <div className="lg:col-span-1">
-          <h3 className="text-white font-semibold mb-6 text-sm md:text-base">
-            Company
-          </h3>
-          <div className="grid grid-cols-2 gap-4">
-            <ul className="space-y-3">
-              {NAV_LINKS.slice(0, 4).map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="hover:text-primary transition-colors block text-xs md:text-base font-normal"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <ul className="space-y-3">
-              {NAV_LINKS.slice(4).map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="hover:text-primary transition-colors block text-xs md:text-base font-normal"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+          <p className="max-w-[15rem] text-[14px] leading-6 text-gray-400">
+            Elevating brands beyond expectations.
+          </p>
 
-        {/* Services Column - Spans 2 columns on large screens to accommodate grid */}
-        <div className="lg:col-span-2">
-          <h3 className="text-white font-semibold mb-6 text-sm md:text-base">
-            Our Expertise
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
-            {SERVICES.map((service) => (
-              <Link
-                key={service.slug}
-                href={`/services/${service.slug}`}
-                className="text-gray-400 hover:text-primary transition-colors text-xs md:text-base font-normal"
+          <div className="mt-7 flex gap-2.5">
+            {SOCIALS.map(({ href, label, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08]
+                           bg-white/[0.03] text-gray-400 transition-all duration-300
+                           hover:border-primary/40 hover:text-primary"
               >
-                {service.navTitle}
-              </Link>
+                <Icon className="h-3.5 w-3.5" />
+              </a>
             ))}
           </div>
         </div>
 
-        {/* Contact Column — consistent NAP details for local search */}
-        <div className="lg:col-span-1">
-          <h3 className="text-white font-semibold mb-6 text-sm md:text-base">
-            Get in touch
-          </h3>
-          <ul className="space-y-4 text-xs md:text-sm font-normal not-italic">
-            <li>
-              <a
-                href="tel:+971525942338"
-                className="group flex items-start gap-2.5 hover:text-primary transition-colors"
-              >
-                <Phone size={15} className="mt-0.5 shrink-0 text-primary" />
-                <span>
+        {/* Company */}
+        <nav className="col-span-6 lg:col-span-2" aria-label="Footer">
+          <h2 className={columnHeading}>Company</h2>
+          <ul className="space-y-3">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className={linkClass}>
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* Services */}
+        <div className="col-span-6 lg:col-span-3">
+          <h2 className={columnHeading}>Our Expertise</h2>
+          <ul className="space-y-3">
+            {SERVICES.map((service) => (
+              <li key={service.slug}>
+                <Link href={`/services/${service.slug}`} className={linkClass}>
+                  {service.navTitle}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Contact — wide enough that the email and address never break mid-word */}
+        <div className="col-span-12 lg:col-span-4">
+          <h2 className={columnHeading}>Get in touch</h2>
+          <ul className="space-y-5 text-[14px] leading-6">
+            <li className="flex gap-3">
+              <Phone size={15} className="mt-[5px] shrink-0 text-primary" />
+              <span className="flex flex-col">
+                <a
+                  href="tel:+971525942338"
+                  className="text-gray-400 transition-colors hover:text-primary"
+                >
                   +971 52 594 2338
-                  <br />
+                </a>
+                <a
+                  href="tel:+971526587709"
+                  className="text-gray-400 transition-colors hover:text-primary"
+                >
                   +971 52 658 7709
-                </span>
-              </a>
+                </a>
+              </span>
             </li>
-            <li>
+            <li className="flex gap-3">
+              <Mail size={15} className="mt-[5px] shrink-0 text-primary" />
               <a
                 href="mailto:info@elevatelabsmedia.ae"
-                className="flex items-start gap-2.5 hover:text-primary transition-colors break-all"
+                className="break-words text-gray-400 transition-colors hover:text-primary"
               >
-                <Mail size={15} className="mt-0.5 shrink-0 text-primary" />
                 info@elevatelabsmedia.ae
               </a>
             </li>
-            <li className="flex items-start gap-2.5 leading-relaxed">
-              <MapPin size={15} className="mt-0.5 shrink-0 text-primary" />
-              <span>
-                Office 403, Falcon Tower,
+            <li className="flex gap-3">
+              <MapPin size={15} className="mt-[5px] shrink-0 text-primary" />
+              <address className="not-italic text-gray-400">
+                Office 403, Falcon Tower
                 <br />
-                311 Hamdan Bin Mohammed St,
+                311 Hamdan Bin Mohammed St
                 <br />
                 Al Hisn &ndash; W2, Abu Dhabi, UAE
-              </span>
+              </address>
             </li>
           </ul>
         </div>
       </div>
 
-      {/* Copyright */}
-      <div className="max-w-5xl mx-auto pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
-        <p>
-          &copy; {new Date().getFullYear()} Elevate Labs. All rights reserved.
-        </p>
-        <div className="flex gap-6">
-          <Link
-            href="/privacy-policy"
-            className="hover:text-white transition-colors"
-          >
+      {/* Legal bar — same container, so it lines up with the columns above */}
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 border-t border-white/[0.08] pt-8 text-[13px] text-gray-500 sm:flex-row">
+        <p>&copy; {new Date().getFullYear()} Elevate Labs. All rights reserved.</p>
+        <div className="flex gap-7">
+          <Link href="/privacy-policy" className="transition-colors hover:text-primary">
             Privacy Policy
           </Link>
-          <Link
-            href="/terms-of-service"
-            className="hover:text-white transition-colors"
-          >
+          <Link href="/terms-of-service" className="transition-colors hover:text-primary">
             Terms of Service
           </Link>
         </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}
