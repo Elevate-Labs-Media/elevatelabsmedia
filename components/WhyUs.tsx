@@ -88,7 +88,7 @@ export default function WhyUs() {
     <section
       ref={container}
       id="why-us"
-      className="relative w-full bg-background px-6 py-20 md:px-10 md:py-28 lg:py-40"
+      className="relative w-full bg-background/68 backdrop-blur-[3px] px-6 py-20 md:px-10 md:py-28 lg:py-40"
     >
       <div className="mx-auto max-w-6xl">
         <div className="mb-24 max-w-3xl">

@@ -2,6 +2,7 @@
 
 import { useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
+import { journey, ACTS, smoothstep } from "@/lib/journey";
 import * as THREE from "three";
 
 /* Compact value-noise FBM — enough relief without a texture fetch. */
@@ -64,6 +65,7 @@ const terrainFrag = /* glsl */ `
   precision highp float;
   uniform vec3 uLow;
   uniform vec3 uHigh;
+  uniform float uFade;
   varying float vHeight;
   varying float vFog;
 
@@ -72,7 +74,7 @@ const terrainFrag = /* glsl */ `
     float ridge = smoothstep(-0.2, 3.2, vHeight);
     vec3 color  = mix(uLow, uHigh, ridge);
 
-    float alpha = (0.22 + ridge * 1.15) * (1.0 - vFog * vFog);
+    float alpha = (0.22 + ridge * 1.15) * (1.0 - vFog * vFog) * uFade;
     if (alpha < 0.004) discard;
 
     gl_FragColor = vec4(color, alpha);
@@ -122,6 +124,7 @@ export default function TerrainScene({
 
   const terrainUniforms = useMemo(
     () => ({
+      uFade: { value: 0 },
       uTime: { value: 0 },
       uMouse: { value: new THREE.Vector2(0, 0) },
       // Raw linear values: no colour-management round trip
@@ -170,11 +173,15 @@ export default function TerrainScene({
       dustMat.current.uniforms.uPixelRatio.value = Math.min(state.gl.getPixelRatio(), 2);
     }
 
-    // Gentle camera parallax gives the scene real dimension
-    if (!reducedMotion) {
-      camera.position.x += (state.pointer.x * 1.1 - camera.position.x) * 0.03;
-      camera.position.y += (3.2 + state.pointer.y * 0.6 - camera.position.y) * 0.03;
-      camera.lookAt(0, -0.8, -26);
+    // The ground only exists once we are through the window; the camera is
+    // owned by FlightCamera now, so this scene no longer touches it.
+    const p = journey.eased;
+    const appear = smoothstep(ACTS.breakthrough[0] + 0.02, ACTS.cruise[0] + 0.06, p);
+    const depart = 1 - smoothstep(ACTS.cruise[1] - 0.04, ACTS.globe[0] + 0.12, p);
+    const fade = appear * depart;
+    if (terrainMat.current) terrainMat.current.uniforms.uFade.value = fade;
+    if (dustMat.current && "uFade" in dustMat.current.uniforms) {
+      (dustMat.current.uniforms as Record<string, { value: number }>).uFade.value = fade;
     }
   });
 

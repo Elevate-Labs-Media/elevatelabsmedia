@@ -1,16 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-
-// WebGL never renders on the server and never blocks first paint
-const HeroCanvas = dynamic(() => import("@/components/three/HeroCanvas"), {
-  ssr: false,
-});
 
 const TITLE_LINES = [
   [{ t: "Abu Dhabi", accent: true }, { t: "brands," }],
@@ -68,13 +62,8 @@ export default function Hero() {
   return (
     <section
       ref={container}
-      className="relative flex min-h-[80svh] w-full items-center overflow-hidden bg-[#111111] sm:min-h-[100svh]"
+      className="relative flex min-h-[80svh] w-full items-center overflow-hidden sm:min-h-[100svh]"
     >
-      {/* WebGL particle field */}
-      <div className="absolute inset-0 z-0" aria-hidden="true">
-        <HeroCanvas />
-      </div>
-
       {/* Depth: vignette + a single green bloom keeps text legible over the canvas */}
       <div
         aria-hidden="true"

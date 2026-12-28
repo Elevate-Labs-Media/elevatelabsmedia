@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import gsap from "gsap";
@@ -16,6 +17,13 @@ import WhyUs from "@/components/WhyUs";
 import CTABand from "@/components/CTABand";
 import Footer from "@/components/Footer";
 import SectionCounter from "@/components/SectionCounter";
+import JourneyScroll from "@/components/JourneyScroll";
+import CabinWindow from "@/components/CabinWindow";
+
+// WebGL never renders on the server and never blocks first paint
+const JourneyCanvas = dynamic(() => import("@/components/three/JourneyCanvas"), {
+  ssr: false,
+});
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -37,6 +45,14 @@ export default function HomeClient() {
 
   return (
     <main ref={container} className="relative min-h-screen bg-[#111111]">
+      {/* The flight: one fixed scene behind the whole page, driven by scroll */}
+      <div className="fixed inset-0 z-0" aria-hidden="true">
+        <JourneyCanvas />
+      </div>
+      <CabinWindow />
+      <JourneyScroll />
+
+      <div className="relative z-10">
       <SectionCounter />
 
       <div data-section="Introduction">
@@ -59,6 +75,7 @@ export default function HomeClient() {
         <CTABand />
       </div>
       <Footer />
+      </div>
     </main>
   );
 }

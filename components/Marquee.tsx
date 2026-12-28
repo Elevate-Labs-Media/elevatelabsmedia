@@ -13,7 +13,7 @@ const ITEMS = [
 
 export default function Marquee() {
   return (
-    <div className="relative w-full overflow-hidden border-y border-white/[0.07] bg-[#0d0d0d] py-5">
+    <div className="relative w-full overflow-hidden border-y border-white/[0.07] bg-[#0d0d0d]/80 backdrop-blur-[3px] py-5">
       {/* Edge fades so the loop never shows a hard seam */}
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-[#0d0d0d] to-transparent" />
       <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-[#0d0d0d] to-transparent" />

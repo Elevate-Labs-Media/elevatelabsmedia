@@ -65,7 +65,7 @@ export default function Services() {
     <section
       ref={container}
       id="services"
-      className="relative w-full scroll-mt-24 bg-ink px-6 py-20 md:px-10 md:py-28 lg:py-40"
+      className="relative w-full scroll-mt-24 bg-ink/82 backdrop-blur-[3px] px-6 py-20 md:px-10 md:py-28 lg:py-40"
     >
       <div className="mx-auto max-w-6xl">
         {/* Header */}

@@ -70,7 +70,7 @@ export default function Work() {
     <section
       ref={container}
       id="work"
-      className="relative w-full scroll-mt-24 bg-background px-6 py-20 md:px-10 md:py-28 lg:py-40"
+      className="relative w-full scroll-mt-24 bg-background/78 backdrop-blur-[3px] px-6 py-20 md:px-10 md:py-28 lg:py-40"
     >
       <div className="mx-auto max-w-6xl">
         <div className="mb-12 md:mb-20 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
@@ -169,7 +169,7 @@ export default function Work() {
               alt={active.title}
               width={1600}
               height={1200}
-              className="max-h-[76vh] w-full bg-ink object-contain"
+              className="max-h-[76vh] w-full bg-ink/88 object-contain"
             />
             <figcaption className="mt-4 flex items-baseline justify-between gap-4">
               <span className="text-[1.05rem] font-medium text-white">{active.title}</span>

@@ -88,7 +88,7 @@ export default function Process() {
     <section
       ref={container}
       id="process"
-      className="relative w-full overflow-hidden bg-ink py-28 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:py-0"
+      className="relative w-full overflow-hidden bg-ink/82 backdrop-blur-[3px] py-28 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:py-0"
     >
       <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
         <h2 className="t-h2 mb-16 max-w-2xl text-white lg:mb-20">
