@@ -91,10 +91,6 @@ export default function Process() {
       className="relative w-full overflow-hidden bg-ink py-28 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:py-0"
     >
       <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
-        <p className="t-label mb-6 flex items-center gap-4 text-faint">
-          <span className="h-px w-10 bg-primary" />
-          How we work
-        </p>
         <h2 className="t-h2 mb-16 max-w-2xl text-white lg:mb-20">
           <span className="reveal-mask">
             <span className="pr-rise block">The Elevate</span>

@@ -38,15 +38,11 @@ export default function AboutPage() {
           className="pointer-events-none absolute left-1/2 top-0 h-[340px] w-[min(820px,92vw)] -translate-x-1/2 rounded-full bg-primary/[0.08] blur-[140px]"
         />
         <div className="relative mx-auto max-w-6xl">
-          <p className="mb-5 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gray-500">
-            <span className="h-px w-8 bg-primary/70" />
-            About Elevate Labs
-          </p>
-          <h1 className="max-w-4xl text-4xl font-extrabold leading-[1.02] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
+          <h1 className="t-display max-w-4xl text-white">
             A marketing agency that
             <span className="text-primary"> makes the work itself.</span>
           </h1>
-          <p className="mt-7 max-w-2xl text-base leading-relaxed text-gray-400 sm:text-lg">
+          <p className="t-lead mt-9 max-w-2xl text-muted">
             Based in Abu Dhabi, building for brands that intend to outgrow it.
             Everything from the first strategy session to the final edit happens
             under one roof.

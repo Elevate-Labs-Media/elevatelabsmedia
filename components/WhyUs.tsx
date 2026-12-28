@@ -92,10 +92,6 @@ export default function WhyUs() {
     >
       <div className="mx-auto max-w-6xl">
         <div className="mb-24 max-w-3xl">
-          <p className="t-label mb-6 flex items-center gap-4 text-faint">
-            <span className="h-px w-10 bg-primary" />
-            Why Elevate Labs
-          </p>
           <h2 className="t-h2 text-white">
             <span className="reveal-mask">
               <span className="wu-rise block">Four things most agencies</span>

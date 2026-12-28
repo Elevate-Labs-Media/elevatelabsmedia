@@ -76,11 +76,7 @@ export default function ContactSection() {
         <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           {/* Left: the pitch and the details */}
           <div>
-            <p className="ct-reveal mb-5 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gray-500">
-              <span className="h-px w-8 bg-primary/70" />
-              Contact
-            </p>
-            <h2 className="ct-reveal text-3xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            <h2 className="ct-reveal t-h2 text-white">
               Tell us what you are
               <span className="text-primary"> building.</span>
             </h2>

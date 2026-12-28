@@ -71,10 +71,10 @@ export default function Services() {
         {/* Header */}
         <div className="mb-20 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="t-label mb-6 flex items-center gap-4 text-faint">
-              <span className="h-px w-10 bg-primary" />
-              What we do
-              <span className="text-primary">/ 06</span>
+            <p className="t-label mb-7 text-faint">
+              <span className="text-primary">02</span>
+              <span className="mx-3 text-white/15">|</span>
+              Six disciplines
             </p>
             <h2 className="t-h2 max-w-3xl text-white">
               <span className="reveal-mask">

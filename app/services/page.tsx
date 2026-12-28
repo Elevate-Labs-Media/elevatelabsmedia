@@ -38,15 +38,11 @@ export default function ServicesPage() {
           className="pointer-events-none absolute left-1/2 top-0 h-[340px] w-[min(820px,92vw)] -translate-x-1/2 rounded-full bg-primary/[0.08] blur-[140px]"
         />
         <div className="relative mx-auto max-w-6xl">
-          <p className="mb-5 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gray-500">
-            <span className="h-px w-8 bg-primary/70" />
-            Our services
-          </p>
-          <h1 className="max-w-4xl text-4xl font-extrabold leading-[1.02] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
+          <h1 className="t-display max-w-4xl text-white">
             Everything your brand needs,
             <span className="text-primary"> under one roof.</span>
           </h1>
-          <p className="mt-7 max-w-2xl text-base leading-relaxed text-gray-400 sm:text-lg">
+          <p className="t-lead mt-9 max-w-2xl text-muted">
             Hire us for one discipline or hand over the whole thing. Either way
             the same team plans it, shoots it, builds it and runs it — no
             outsourcing, no hand-offs.

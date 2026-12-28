@@ -38,15 +38,11 @@ export default function BlogIndexPage() {
           className="pointer-events-none absolute left-1/2 top-0 h-[320px] w-[min(820px,92vw)] -translate-x-1/2 rounded-full bg-primary/[0.08] blur-[140px]"
         />
         <div className="relative mx-auto max-w-6xl">
-          <p className="mb-5 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gray-500">
-            <span className="h-px w-8 bg-primary/70" />
-            Insights
-          </p>
-          <h1 className="max-w-4xl text-4xl font-extrabold leading-[1.02] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
+          <h1 className="t-display max-w-4xl text-white">
             What is actually working
             <span className="text-primary"> in UAE marketing.</span>
           </h1>
-          <p className="mt-7 max-w-2xl text-base leading-relaxed text-gray-400 sm:text-lg">
+          <p className="t-lead mt-9 max-w-2xl text-muted">
             Rule changes, platform shifts and the tactics we are seeing work for
             Abu Dhabi businesses right now. Written by the team doing the work.
           </p>
@@ -59,9 +55,7 @@ export default function BlogIndexPage() {
           <div className="mx-auto max-w-6xl">
             <Link
               href={`/blog/${featured.slug}`}
-              className="group relative block overflow-hidden rounded-3xl border border-white/[0.08]
-                         bg-white/[0.02] p-8 transition-all duration-400
-                         hover:border-primary/35 hover:bg-white/[0.04] sm:p-12
+              className="group relative block border-y border-[var(--color-line)] py-12
                          focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <div
@@ -94,31 +88,27 @@ export default function BlogIndexPage() {
       {/* Grid */}
       <section className="px-6 py-14 md:px-10 lg:py-20">
         <div className="mx-auto max-w-6xl">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="rule">
             {rest.map((post) => (
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08]
-                           bg-white/[0.02] p-7 transition-all duration-400
-                           hover:-translate-y-1 hover:border-primary/35 hover:bg-white/[0.045]
+                className="group grid grid-cols-12 items-baseline gap-x-6 gap-y-3 border-b border-[var(--color-line)] py-9
                            focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                <div className="flex items-center gap-2.5 text-[10.5px] uppercase tracking-[0.18em]">
-                  <span className="text-primary/90">{post.category}</span>
-                  <span className="h-1 w-1 rounded-full bg-gray-700" />
-                  <span className="text-gray-600">{post.date}</span>
-                </div>
-                <h2 className="mt-5 text-lg font-bold leading-snug text-white">
-                  {post.title}
-                </h2>
-                <p className="mt-3 flex-1 text-[14.5px] leading-relaxed text-gray-400">
-                  {post.description}
-                </p>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-[13px] font-semibold text-white">
-                  Read more
-                  <ArrowUpRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <span className="t-label col-span-12 text-faint lg:col-span-2">
+                  {post.date}
                 </span>
+                <span className="col-span-12 lg:col-span-6">
+                  <span className="block text-[1.3rem] font-semibold leading-tight tracking-tight text-white transition-transform duration-400 group-hover:translate-x-2 sm:text-[1.7rem]">
+                    {post.title}
+                  </span>
+                  <span className="t-label mt-3 block text-primary">{post.category}</span>
+                </span>
+                <span className="t-body-sm col-span-12 text-muted lg:col-span-3">
+                  {post.description}
+                </span>
+                <ArrowUpRight className="col-span-12 h-5 w-5 text-faint transition-all duration-400 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-primary lg:col-span-1 lg:justify-self-end" strokeWidth={1.3} />
               </Link>
             ))}
           </div>

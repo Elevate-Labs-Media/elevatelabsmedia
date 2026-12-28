@@ -60,10 +60,6 @@ export default function About() {
     >
       <div className="mx-auto max-w-6xl">
         <div className="mb-14 flex items-center justify-between gap-6">
-          <p className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gray-500">
-            <span className="h-px w-8 bg-primary/70" />
-            About us
-          </p>
           <div className="flex gap-2.5">
             {SOCIALS.map(({ href, label, Icon }) => (
               <a
@@ -85,7 +81,7 @@ export default function About() {
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Visual */}
           <div className="about-reveal relative order-2 lg:order-1">
-            <div className="relative overflow-hidden rounded-3xl border border-white/[0.08]">
+            <div className="relative overflow-hidden border border-[var(--color-line)]">
               <Image
                 src="/images/about-us.png"
                 alt="The Elevate Labs team at work in the Abu Dhabi studio"
@@ -101,7 +97,7 @@ export default function About() {
             </div>
 
             {/* Honest badge — capability, not invented tenure */}
-            <div className="absolute -bottom-5 left-6 flex items-center gap-2.5 rounded-2xl bg-primary px-5 py-3 text-black shadow-[0_12px_40px_rgba(166,198,58,0.25)]">
+            <div className="absolute -bottom-5 left-6 flex items-center gap-2.5 bg-primary px-5 py-3 text-black shadow-[0_12px_40px_rgba(166,198,58,0.25)]">
               <Camera className="h-5 w-5" strokeWidth={2} />
               <span className="text-[11px] font-bold uppercase leading-tight tracking-wide">
                 In-house studio
@@ -113,12 +109,12 @@ export default function About() {
 
           {/* Copy */}
           <div className="order-1 lg:order-2">
-            <h2 className="about-reveal text-3xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            <h2 className="about-reveal t-h2 text-white">
               Built for how brands
               <span className="text-primary"> grow now.</span>
             </h2>
 
-            <div className="mt-7 space-y-5 text-[15px] leading-relaxed text-gray-400 sm:text-base">
+            <div className="t-body mt-8 space-y-5 text-muted">
               <p className="about-reveal">
                 Elevate Labs is a digital marketing and media agency in Abu
                 Dhabi. We handle the whole chain ourselves — strategy, content
@@ -140,22 +136,22 @@ export default function About() {
 
             {/* Mission / Vision */}
             <div className="mt-9 grid gap-4 sm:grid-cols-2">
-              <div className="about-reveal rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6">
-                <Target className="mb-3 h-5 w-5 text-primary" strokeWidth={1.7} />
-                <h3 className="text-sm font-bold uppercase tracking-wide text-white">
+              <div className="about-reveal border-t border-[var(--color-line)] pt-6">
+                <Target className="mb-4 h-5 w-5 text-primary" strokeWidth={1.5} />
+                <h3 className="t-label text-white">
                   Our mission
                 </h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-gray-400">
+                <p className="t-body-sm mt-3 text-muted">
                   Give Abu Dhabi businesses the kind of marketing that usually
                   only large brands can afford — made entirely in-house.
                 </p>
               </div>
-              <div className="about-reveal rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6">
-                <Eye className="mb-3 h-5 w-5 text-primary" strokeWidth={1.7} />
-                <h3 className="text-sm font-bold uppercase tracking-wide text-white">
+              <div className="about-reveal border-t border-[var(--color-line)] pt-6">
+                <Eye className="mb-4 h-5 w-5 text-primary" strokeWidth={1.5} />
+                <h3 className="t-label text-white">
                   Our vision
                 </h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-gray-400">
+                <p className="t-body-sm mt-3 text-muted">
                   To take brands that start here in Abu Dhabi and make them
                   ready for a global audience.
                 </p>

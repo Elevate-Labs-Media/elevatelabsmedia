@@ -88,7 +88,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
           className="pointer-events-none absolute left-1/2 top-0 h-[360px] w-[min(900px,94vw)] -translate-x-1/2 rounded-full bg-primary/[0.09] blur-[150px]"
         />
         <div className="relative mx-auto max-w-6xl">
-          <p className="sd-eyebrow mb-6 flex flex-wrap items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gray-500">
+          <p className="sd-eyebrow t-label mb-6 flex flex-wrap items-center gap-4 text-faint">
             <Link href="/services" className="transition-colors hover:text-primary">
               Services
             </Link>
@@ -96,7 +96,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
             <span className="text-primary/90">{service.tagline}</span>
           </p>
 
-          <h1 className="max-w-4xl text-[2.5rem] font-extrabold leading-[1.0] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-[4.6rem]">
+          <h1 className="t-display max-w-4xl text-white">
             <span className="block overflow-hidden pb-[0.1em]">
               {service.heading.split(" ").map((w, i) => (
                 <span key={i} className="sd-word mr-[0.25em] inline-block">
@@ -113,7 +113,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
             </span>
           </h1>
 
-          <p className="sd-intro mt-8 max-w-2xl text-base leading-relaxed text-gray-400 sm:text-lg">
+          <p className="sd-intro t-lead mt-10 max-w-2xl text-muted">
             {service.intro}
           </p>
 
@@ -150,8 +150,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
             {service.images.map((src, i) => (
               <div
                 key={src + i}
-                className={`sd-visual group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d0d0d]
-                            shadow-[0_24px_70px_rgba(0,0,0,0.55)] will-change-transform
+                className={`sd-visual group relative overflow-hidden bg-ink will-change-transform
                   ${
                     i === 1
                       ? "col-span-12 sm:col-span-6 sm:-translate-y-6 lg:-translate-y-10"
@@ -175,7 +174,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/[0.06]"
+                  className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/[0.06]"
                 />
               </div>
             ))}
@@ -184,54 +183,41 @@ export default function ServiceDetail({ service }: { service: Service }) {
       </section>
 
       {/* ---------- Deliverables ---------- */}
-      <section className="bg-[#0d0d0d] px-6 py-24 md:px-10 lg:py-32" style={{ perspective: "1600px" }}>
+      <section className="bg-ink px-6 py-28 md:px-10 lg:py-40" style={{ perspective: "1600px" }}>
         <div className="mx-auto max-w-6xl">
           <div className="mb-14 max-w-2xl">
-            <p className="sd-reveal mb-4 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gray-500">
-              <span className="h-px w-8 bg-primary/70" />
-              What you get
-            </p>
-            <h2 className="sd-reveal text-3xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            <h2 className="sd-reveal t-h2 text-white">
               Everything included in
               <span className="text-primary"> {service.title}.</span>
             </h2>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="rule">
             {service.deliverables.map((d, i) => (
-              <article
+              <div
                 key={d.title}
-                className="sd-card group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.02] p-7
-                           transition-all duration-400 hover:-translate-y-1 hover:border-primary/35 hover:bg-white/[0.045]
-                           will-change-transform"
+                className="sd-card grid grid-cols-12 items-baseline gap-x-6 gap-y-2 border-b border-[var(--color-line)] py-7 lg:py-8"
               >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-20 -top-20 h-40 w-40 rounded-full bg-primary/0 blur-3xl
-                             transition-all duration-500 group-hover:bg-primary/[0.16]"
-                />
-                <span className="relative font-mono text-[11px] tracking-[0.2em] text-primary/70">
+                <span className="t-mono col-span-2 text-primary lg:col-span-1">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="relative mt-5 text-lg font-bold text-white">{d.title}</h3>
-                <p className="relative mt-2.5 text-[14.5px] leading-relaxed text-gray-400">
+                <h3 className="col-span-10 text-[1.25rem] font-semibold tracking-tight text-white lg:col-span-4 lg:text-[1.5rem]">
+                  {d.title}
+                </h3>
+                <p className="t-body-sm col-span-12 text-muted lg:col-span-7">
                   {d.body}
                 </p>
-              </article>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* ---------- Outcomes ---------- */}
-      <section className="px-6 py-24 md:px-10 lg:py-32">
+      <section className="px-6 py-28 md:px-10 lg:py-40">
         <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
-            <p className="sd-reveal mb-4 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gray-500">
-              <span className="h-px w-8 bg-primary/70" />
-              What changes
-            </p>
-            <h2 className="sd-reveal text-3xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+            <h2 className="sd-reveal t-h2 text-white">
               What this actually
               <span className="text-primary"> gets you.</span>
             </h2>
@@ -240,7 +226,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
             {service.outcomes.map((o) => (
               <li
                 key={o}
-                className="sd-reveal flex items-start gap-4 border-b border-white/[0.07] pb-5 text-base text-gray-300 sm:text-lg"
+                className="sd-reveal t-lead flex items-start gap-4 border-b border-[var(--color-line)] pb-5 text-white/85"
               >
                 <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/15">
                   <Check className="h-3 w-3 text-primary" strokeWidth={3} />
@@ -253,22 +239,23 @@ export default function ServiceDetail({ service }: { service: Service }) {
       </section>
 
       {/* ---------- Other services ---------- */}
-      <section className="bg-[#0d0d0d] px-6 py-24 md:px-10 lg:py-28">
+      <section className="bg-ink px-6 py-28 md:px-10 lg:py-36">
         <div className="mx-auto max-w-6xl">
-          <h2 className="sd-reveal mb-10 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+          <h2 className="sd-reveal t-h2 mb-10 text-white">
             Other things we do
           </h2>
-          <div className="grid gap-4 sm:grid-cols-3">
-            {others.map((s) => (
+          <div className="rule">
+            {others.map((o) => (
               <Link
-                key={s.slug}
-                href={`/services/${s.slug}`}
-                className="sd-reveal group flex items-center justify-between gap-4 rounded-2xl border border-white/[0.08]
-                           bg-white/[0.02] p-6 transition-all duration-400 hover:border-primary/35 hover:bg-white/[0.045]
+                key={o.slug}
+                href={`/services/${o.slug}`}
+                className="sd-reveal group flex items-baseline justify-between gap-6 border-b border-[var(--color-line)] py-7
                            focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                <span className="text-[15px] font-semibold text-white">{s.title}</span>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-primary transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <span className="text-[1.35rem] font-semibold tracking-tight text-white transition-transform duration-400 group-hover:translate-x-2 sm:text-[1.75rem]">
+                  {o.title}
+                </span>
+                <ArrowUpRight className="h-5 w-5 shrink-0 text-faint transition-all duration-400 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-primary" strokeWidth={1.3} />
               </Link>
             ))}
           </div>
@@ -276,13 +263,13 @@ export default function ServiceDetail({ service }: { service: Service }) {
       </section>
 
       {/* ---------- CTA ---------- */}
-      <section className="px-6 py-24 md:px-10 lg:py-32">
+      <section className="px-6 py-28 md:px-10 lg:py-40">
         <div className="mx-auto max-w-4xl text-center">
-          <h2 className="sd-reveal text-3xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+          <h2 className="sd-reveal t-h2 text-white">
             See the work before
             <span className="text-primary"> you commit.</span>
           </h2>
-          <p className="sd-reveal mx-auto mt-5 max-w-xl text-base leading-relaxed text-gray-400">
+          <p className="sd-reveal t-body mx-auto mt-6 max-w-xl text-muted">
             Five days, a defined scope, real output. Then you decide.
           </p>
           <div className="sd-reveal mt-9">

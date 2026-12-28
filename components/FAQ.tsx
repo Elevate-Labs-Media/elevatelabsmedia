@@ -41,11 +41,7 @@ export default function FAQ() {
     >
       <div className="mx-auto max-w-4xl">
         <div className="mb-14 max-w-2xl">
-          <p className="faq-reveal mb-4 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gray-500">
-            <span className="h-px w-8 bg-primary/70" />
-            Questions
-          </p>
-          <h2 className="faq-reveal text-3xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
+          <h2 className="faq-reveal t-h2 text-white">
             The things people
             <span className="text-primary"> ask us first.</span>
           </h2>
