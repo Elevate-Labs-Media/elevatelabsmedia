@@ -3,17 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: 'export',
   images: {
+    // output: 'export' means no server-side optimisation, so every asset is
+    // pre-sized and converted to WebP at build time instead.
     unoptimized: true,
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'picsum.photos',
-      },
-      {
-        protocol: 'https',
-        hostname: 'pro-section.ui-layouts.com',
-      },
-    ],
   },
   turbopack: {
     root: process.cwd(),

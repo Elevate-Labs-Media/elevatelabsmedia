@@ -55,7 +55,7 @@ export default function Navigation() {
         >
           <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Elevate Labs home">
             <Image
-              src="/logo-lockup.png"
+              src="/logo-lockup.webp"
               alt="Elevate Labs"
               width={298}
               height={96}
@@ -65,7 +65,7 @@ export default function Navigation() {
           </Link>
 
           {/* Desktop links */}
-          <ul className="hidden items-center gap-1 lg:flex">
+          <ul className="hidden items-center gap-1 md:flex">
             {LINKS.map((link) => (
               <li key={link.href} className="relative">
                 <Link
@@ -96,7 +96,7 @@ export default function Navigation() {
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04]
-                         text-white transition-colors hover:border-primary/40 lg:hidden"
+                         text-white transition-colors hover:border-primary/40 md:hidden"
             >
               {open ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
             </button>
@@ -106,7 +106,7 @@ export default function Navigation() {
 
       {/* Mobile drawer */}
       <div
-        className={`fixed inset-0 z-40 bg-[#0b0b0b]/98 backdrop-blur-xl transition-all duration-400 lg:hidden
+        className={`fixed inset-0 z-40 bg-[#0b0b0b]/98 backdrop-blur-xl transition-all duration-400 md:hidden
           ${open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"}`}
       >
         <div className="flex h-full flex-col overflow-y-auto px-6 pb-10 pt-28">

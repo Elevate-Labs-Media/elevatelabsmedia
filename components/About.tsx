@@ -83,7 +83,7 @@ export default function About() {
           <div className="about-reveal relative order-2 lg:order-1">
             <div className="relative overflow-hidden border border-[var(--color-line)]">
               <Image
-                src="/images/about-us.png"
+                src="/images/about-us.webp"
                 alt="The Elevate Labs team at work in the Abu Dhabi studio"
                 width={900}
                 height={700}

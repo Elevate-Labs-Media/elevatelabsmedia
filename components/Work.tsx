@@ -20,13 +20,13 @@ type Project = {
 };
 
 const PROJECTS: Project[] = [
-  { src: "/images/work/m2.png", title: "Seasonal campaign", discipline: "Social Media", span: "md:col-span-7", aspect: "aspect-[4/3]" },
-  { src: "/images/work/a2.png", title: "Product launch", discipline: "Creative & Video", span: "md:col-span-5", aspect: "aspect-[4/5]" },
-  { src: "/images/work/k1.png", title: "Brand identity rollout", discipline: "Website", span: "md:col-span-5", aspect: "aspect-[4/5]" },
-  { src: "/images/work/p1.png", title: "Retail promotion", discipline: "Google Ads", span: "md:col-span-7", aspect: "aspect-[4/3]" },
-  { src: "/images/work/i2.png", title: "Always-on content", discipline: "Social Media", span: "md:col-span-4", aspect: "aspect-square" },
-  { src: "/images/work/brand-promotion-eyewear.png", title: "Premium eyewear", discipline: "Creative & Video", span: "md:col-span-4", aspect: "aspect-square" },
-  { src: "/images/work/a3.png", title: "Lifestyle shoot", discipline: "Photography", span: "md:col-span-4", aspect: "aspect-square" },
+  { src: "/images/work/m2.webp", title: "Seasonal campaign", discipline: "Social Media", span: "md:col-span-7", aspect: "aspect-[4/3]" },
+  { src: "/images/work/a2.webp", title: "Product launch", discipline: "Creative & Video", span: "md:col-span-5", aspect: "aspect-[4/5]" },
+  { src: "/images/work/k1.webp", title: "Brand identity rollout", discipline: "Website", span: "md:col-span-5", aspect: "aspect-[4/5]" },
+  { src: "/images/work/p1.webp", title: "Retail promotion", discipline: "Google Ads", span: "md:col-span-7", aspect: "aspect-[4/3]" },
+  { src: "/images/work/i2.webp", title: "Always-on content", discipline: "Social Media", span: "md:col-span-4", aspect: "aspect-square" },
+  { src: "/images/work/brand-promotion-eyewear.webp", title: "Premium eyewear", discipline: "Creative & Video", span: "md:col-span-4", aspect: "aspect-square" },
+  { src: "/images/work/a3.webp", title: "Lifestyle shoot", discipline: "Photography", span: "md:col-span-4", aspect: "aspect-square" },
 ];
 
 export default function Work() {

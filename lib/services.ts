@@ -53,9 +53,9 @@ export const SERVICES: Service[] = [
       "One team handling strategy, shoot and publishing",
     ],
     images: [
-      "/images/work/m1.png",
-      "/images/work/m2.png",
-      "/images/work/m3.png",
+      "/images/work/m1.webp",
+      "/images/work/m2.webp",
+      "/images/work/m3.webp",
     ],
   },
   {
@@ -93,9 +93,9 @@ export const SERVICES: Service[] = [
       "Consistent look across every channel you publish on",
     ],
     images: [
-      "/images/work/a1.png",
-      "/images/work/a2.png",
-      "/images/work/a3.png",
+      "/images/work/a1.webp",
+      "/images/work/a2.webp",
+      "/images/work/a3.webp",
     ],
   },
   {
@@ -133,9 +133,9 @@ export const SERVICES: Service[] = [
       "A site that is technically sound, not just decorated",
     ],
     images: [
-      "/images/work/i2.png",
-      "/images/work/i3.png",
-      "/images/work/k2.png",
+      "/images/work/i2.webp",
+      "/images/work/i3.webp",
+      "/images/work/k2.webp",
     ],
   },
   {
@@ -173,9 +173,9 @@ export const SERVICES: Service[] = [
       "Landing pages and ads built by the same team",
     ],
     images: [
-      "/images/work/p1.png",
-      "/images/work/p2.png",
-      "/images/work/p3.png",
+      "/images/work/p1.webp",
+      "/images/work/p2.webp",
+      "/images/work/p3.webp",
     ],
   },
   {
@@ -213,9 +213,9 @@ export const SERVICES: Service[] = [
       "Owned by you, on technology any developer can pick up",
     ],
     images: [
-      "/images/work/k1.png",
-      "/images/work/brand-promotion-eyewear.png",
-      "/images/work/v1.png",
+      "/images/work/k1.webp",
+      "/images/work/brand-promotion-eyewear.webp",
+      "/images/work/v1.webp",
     ],
   },
   {
@@ -253,9 +253,9 @@ export const SERVICES: Service[] = [
       "Software you own outright, with no per-seat creep",
     ],
     images: [
-      "/images/work/aj4.png",
-      "/images/work/premium-eyewear.png",
-      "/images/work/i3.png",
+      "/images/work/aj4.webp",
+      "/images/work/premium-eyewear.webp",
+      "/images/work/i3.webp",
     ],
   },
 ];

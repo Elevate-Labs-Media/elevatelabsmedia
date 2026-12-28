@@ -28,7 +28,7 @@ const columnHeading =
   "mb-7 h-5 text-[12px] font-semibold uppercase tracking-[0.16em] text-white";
 
 const linkClass =
-  "block text-[14px] leading-6 text-gray-400 transition-colors hover:text-primary";
+  "block py-2.5 text-[14px] leading-6 text-gray-400 transition-colors hover:text-primary md:py-0";
 
 export default function Footer() {
   return (
@@ -44,7 +44,7 @@ export default function Footer() {
             aria-label="Elevate Labs home"
           >
             <Image
-              src="/logo-lockup.png"
+              src="/logo-lockup.webp"
               alt="Elevate Labs"
               width={298}
               height={96}
@@ -81,7 +81,7 @@ export default function Footer() {
         {/* Company */}
         <nav className="col-span-6 lg:col-span-2" aria-label="Footer">
           <h2 className={columnHeading}>Company</h2>
-          <ul className="space-y-3">
+          <ul className="md:space-y-3">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className={linkClass}>
@@ -95,7 +95,7 @@ export default function Footer() {
         {/* Services */}
         <div className="col-span-6 lg:col-span-3">
           <h2 className={columnHeading}>Our Expertise</h2>
-          <ul className="space-y-3">
+          <ul className="md:space-y-3">
             {SERVICES.map((service) => (
               <li key={service.slug}>
                 <Link href={`/services/${service.slug}`} className={linkClass}>

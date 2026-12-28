@@ -283,7 +283,7 @@ const CareersPage = () => {
                 className="relative rounded-3xl overflow-hidden shadow-2xl h-[300px] md:h-[500px]"
               >
                 <img
-                  src="/CarrerPage.png"
+                  src="/CarrerPage.webp"
                   alt="Collaborative and innovative team"
                   className="w-full h-full object-cover"
                 />

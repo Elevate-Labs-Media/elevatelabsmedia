@@ -11,7 +11,7 @@ export default function StructuredData() {
     name: "Elevate Labs Media & Advertisement",
     alternateName: "Elevate Labs",
     url: "https://elevatelabsmedia.ae",
-    logo: "https://elevatelabsmedia.ae/logo.png",
+    logo: "https://elevatelabsmedia.ae/logo.webp",
     image: "https://elevatelabsmedia.ae/og-image.png",
     description:
       "Digital marketing agency in Abu Dhabi. Social media marketing, creative and video production, SEO and AI search, Google Ads and PPC, website development and custom business software, all produced in-house.",
