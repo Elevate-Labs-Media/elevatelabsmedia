@@ -44,19 +44,20 @@ export default function Footer() {
             aria-label="Elevate Labs home"
           >
             <Image
-              src="/logo-submark.png"
-              alt=""
-              width={96}
+              src="/logo-lockup.png"
+              alt="Elevate Labs"
+              width={298}
               height={96}
-              className="h-5 w-5 object-contain"
+              className="h-[22px] w-auto object-contain"
             />
-            <span className="text-[15px] font-bold tracking-tight text-white transition-colors group-hover:text-primary">
-              Elevate Labs
-            </span>
           </Link>
 
-          <p className="max-w-[15rem] text-[14px] leading-6 text-gray-400">
-            Elevating brands beyond expectations.
+          {/* Brand promise — the line the whole positioning hangs on */}
+          <p className="max-w-[17rem] text-[17px] font-semibold leading-[1.3] tracking-tight text-white">
+            Take the window seat.
+          </p>
+          <p className="mt-2 max-w-[17rem] text-[14px] leading-6 text-gray-400">
+            We&rsquo;ll fly your brand. You enjoy the view.
           </p>
 
           <div className="mt-7 flex gap-2.5">

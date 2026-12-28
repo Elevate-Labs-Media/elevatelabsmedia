@@ -28,6 +28,25 @@ export const metadata: Metadata = {
   },
 };
 
+/** The three things the window-seat promise actually commits us to. */
+const POSITIONING = [
+  {
+    title: "You stay in your seat.",
+    body:
+      "Most businesses end up running their own marketing by accident \u2014 briefing a designer, chasing a video editor, arguing with a developer, and stitching it together themselves at midnight. We take the whole thing. One contract, one team, one point of contact, and a business owner who gets their evenings back.",
+  },
+  {
+    title: "One crew. Every control.",
+    body:
+      "Strategy, content planning, photography and video, social media, SEO, Google Ads, websites and custom software all sit in the same studio. Nothing is outsourced and nothing waits on a third party, which is why work moves in days here instead of weeks.",
+  },
+  {
+    title: "Abu Dhabi is the departure gate.",
+    body:
+      "We know this market \u2014 how buyers here search, what they trust, which channels actually convert in the UAE. But we build for brands that intend to outgrow the city, so the systems we put in place are ready for the markets you move into next.",
+  },
+];
+
 export default function AboutPage() {
   return (
     <main className="relative min-h-screen bg-[#111111]">
@@ -39,14 +58,57 @@ export default function AboutPage() {
         />
         <div className="relative mx-auto max-w-6xl">
           <h1 className="t-display max-w-4xl text-white">
-            A marketing agency that
-            <span className="text-primary"> makes the work itself.</span>
+            Take the
+            <span className="text-primary"> window seat.</span>
           </h1>
-          <p className="t-lead mt-9 max-w-2xl text-muted">
-            Based in Abu Dhabi, building for brands that intend to outgrow it.
-            Everything from the first strategy session to the final edit happens
-            under one roof.
+          <p className="mt-6 max-w-2xl text-[1.35rem] font-medium leading-[1.3] tracking-tight text-white/90 sm:text-[1.6rem]">
+            We&rsquo;ll fly your brand. You enjoy the view.
           </p>
+          {/* Plain body copy carries the search terms; the flight language stays in headlines */}
+          <p className="t-lead mt-7 max-w-2xl text-muted">
+            Elevate Labs is a digital marketing and media agency in Abu Dhabi.
+            Strategy, shoots, ads, web and software, all handled by one crew.
+            You run your business and watch your brand take off.
+          </p>
+        </div>
+      </section>
+
+
+      {/* Brand positioning — what the promise actually means in practice */}
+      <section className="relative w-full border-t border-[var(--color-line)] bg-ink px-6 py-20 md:px-10 md:py-28 lg:py-32">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-12 max-w-3xl md:mb-20">
+            <p className="t-label mb-7 text-faint">
+              <span className="text-primary">01</span>
+              <span className="mx-3 text-white/15">|</span>
+              What we mean by it
+            </p>
+            <h2 className="t-h2 text-white">
+              One crew.
+              <span className="text-primary"> Every control.</span>
+            </h2>
+          </div>
+
+          <div className="rule">
+            {POSITIONING.map((block, i) => (
+              <div
+                key={block.title}
+                className={`grid grid-cols-12 gap-x-6 gap-y-4 border-b border-[var(--color-line)] py-10 lg:py-14 ${
+                  i % 2 === 1 ? "lg:pl-[12%]" : ""
+                }`}
+              >
+                <span className="col-span-12 font-mono text-[12px] text-faint lg:col-span-1">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="col-span-12 text-[1.5rem] font-semibold leading-[1.15] tracking-tight text-white lg:col-span-5 lg:text-[2rem]">
+                  {block.title}
+                </h3>
+                <p className="col-span-12 text-[15px] leading-[1.7] text-muted lg:col-span-6 lg:text-base">
+                  {block.body}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

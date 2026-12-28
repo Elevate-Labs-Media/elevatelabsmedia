@@ -4,14 +4,13 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowRight, ChevronDown } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { SERVICES } from "@/lib/services";
 
 const LINKS = [
   { name: "Home", href: "/" },
-  { name: "Services", href: "/services", hasMenu: true },
-  { name: "Work", href: "/work" },
-  { name: "About", href: "/about" },
+  { name: "About Us", href: "/about" },
+  { name: "Services", href: "/services" },
   { name: "Insights", href: "/blog" },
 ];
 
@@ -19,7 +18,6 @@ export default function Navigation() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -31,7 +29,6 @@ export default function Navigation() {
   // Close the drawer on navigation and lock the body while it is open
   useEffect(() => {
     setOpen(false);
-    setServicesOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -58,64 +55,27 @@ export default function Navigation() {
         >
           <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Elevate Labs home">
             <Image
-              src="/logo-submark.png"
-              alt=""
-              width={96}
+              src="/logo-lockup.png"
+              alt="Elevate Labs"
+              width={298}
               height={96}
-              className="h-[26px] w-[26px] object-contain"
+              className="h-[26px] w-auto object-contain sm:h-[29px]"
               priority
             />
-            <span className="hidden text-[15px] font-bold tracking-tight text-white sm:block">
-              Elevate Labs
-            </span>
           </Link>
 
           {/* Desktop links */}
           <ul className="hidden items-center gap-1 lg:flex">
             {LINKS.map((link) => (
-              <li
-                key={link.href}
-                className="relative"
-                onMouseEnter={() => link.hasMenu && setServicesOpen(true)}
-                onMouseLeave={() => link.hasMenu && setServicesOpen(false)}
-              >
+              <li key={link.href} className="relative">
                 <Link
                   href={link.href}
                   className={`flex items-center gap-1 rounded-full px-3.5 py-2 text-[13.5px] font-medium transition-colors duration-300
                     ${isActive(link.href) ? "text-primary" : "text-gray-300 hover:text-white"}`}
                 >
                   {link.name}
-                  {link.hasMenu && (
-                    <ChevronDown
-                      className={`h-3.5 w-3.5 transition-transform duration-300 ${servicesOpen ? "rotate-180" : ""}`}
-                    />
-                  )}
                 </Link>
 
-                {/* Services mega-menu */}
-                {link.hasMenu && (
-                  <div
-                    className={`absolute left-1/2 top-full w-[440px] -translate-x-1/2 pt-3 transition-all duration-300
-                      ${servicesOpen ? "pointer-events-auto opacity-100 translate-y-0" : "pointer-events-none opacity-0 -translate-y-1"}`}
-                  >
-                    <div className="grid grid-cols-2 gap-1 rounded-2xl border border-white/[0.09] bg-[#0d0d0d]/95 p-2.5 shadow-[0_20px_60px_rgba(0,0,0,0.6)] backdrop-blur-xl">
-                      {SERVICES.map((s) => (
-                        <Link
-                          key={s.slug}
-                          href={`/services/${s.slug}`}
-                          className="rounded-xl px-3.5 py-3 transition-colors duration-200 hover:bg-white/[0.06]"
-                        >
-                          <span className="block text-[13px] font-semibold text-white">
-                            {s.navTitle}
-                          </span>
-                          <span className="mt-0.5 block text-[11.5px] text-gray-500">
-                            {s.tagline}
-                          </span>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                )}
               </li>
             ))}
           </ul>
