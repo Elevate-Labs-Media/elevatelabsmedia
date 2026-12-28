@@ -45,7 +45,7 @@ export default function Navigation() {
     <>
       <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-5">
         <nav
-          className={`mx-auto flex max-w-6xl items-center justify-between gap-6 rounded-full border px-5 py-3 transition-all duration-400 sm:px-6
+          className={`mx-auto flex max-w-6xl items-center justify-between gap-6 rounded-2xl border px-5 py-3 transition-all duration-400 sm:px-6
             ${
               scrolled
                 ? "border-white/[0.09] bg-[#0d0d0d]/85 shadow-[0_8px_40px_rgba(0,0,0,0.5)] backdrop-blur-xl"
@@ -70,7 +70,7 @@ export default function Navigation() {
               <li key={link.href} className="relative">
                 <Link
                   href={link.href}
-                  className={`flex items-center gap-1 rounded-full px-3.5 py-2 text-[13.5px] font-medium transition-colors duration-300
+                  className={`flex items-center gap-1 rounded-md px-3.5 py-2 text-[13.5px] font-medium transition-colors duration-300
                     ${isActive(link.href) ? "text-primary" : "text-gray-300 hover:text-white"}`}
                 >
                   {link.name}
@@ -83,8 +83,8 @@ export default function Navigation() {
           <div className="flex items-center gap-2">
             <Link
               href="/contact"
-              className="hidden items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-[13px] font-semibold text-black
-                         transition-all duration-300 hover:scale-[1.04] hover:bg-white sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-[3px] bg-primary px-5 py-2.5 text-[13px] font-semibold text-black
+                         transition-colors duration-300 hover:bg-white sm:inline-flex"
             >
               Contact
               <ArrowRight className="h-3.5 w-3.5" />
@@ -142,8 +142,7 @@ export default function Navigation() {
 
           <Link
             href="/contact"
-            className="mt-10 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4
-                       text-sm font-semibold text-black transition-colors hover:bg-white"
+            className="btn btn-primary mt-10"
           >
             Start your 5-day free trial
             <ArrowRight className="h-4 w-4" />

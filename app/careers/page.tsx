@@ -146,7 +146,7 @@ const CareersPage = () => {
             <motion.span
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-block px-4 py-2 rounded-full border border-primary/20 bg-primary/5 text-primary text-sm font-medium tracking-widest uppercase mb-8"
+              className="chip mb-8 border border-primary/20 bg-primary/5 text-primary"
             >
               Careers at Elevate Labs
             </motion.span>
@@ -205,7 +205,7 @@ const CareersPage = () => {
             >
               <a
                 href="#open-positions"
-                className="px-6 py-4 md:px-10 md:py-5 bg-primary text-black font-semibold rounded-full hover:scale-105 transition-all duration-300 shadow-xl shadow-primary/20 inline-flex items-center gap-2 md:gap-3 text-sm md:text-base"
+                className="btn btn-primary"
               >
                 View Open Positions
                 <ArrowRight className="w-5 h-5" />

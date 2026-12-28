@@ -14,10 +14,13 @@ export default function WhatsAppButton() {
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-20 right-10 z-50 flex items-center justify-center w-14 h-14 bg-[#25D366] text-white rounded-full shadow-[0_4px_10px_rgba(0,0,0,0.3)] hover:scale-110 transition-transform duration-300"
+      className="group fixed bottom-6 right-5 z-50 flex h-11 w-11 items-center justify-center rounded-full
+                 border border-white/10 bg-[#0d0d0d]/80 text-white/70 backdrop-blur-md
+                 transition-colors duration-300 hover:border-primary/40 hover:text-primary
+                 sm:bottom-8 sm:right-8 sm:h-12 sm:w-12"
       aria-label="Chat on WhatsApp"
     >
-      <FaWhatsapp className="w-8 h-8" />
+      <FaWhatsapp className="h-5 w-5 sm:h-[22px] sm:w-[22px]" />
     </a>
   );
 }

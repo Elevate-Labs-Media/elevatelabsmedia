@@ -38,7 +38,7 @@ const Blog = () => {
           transition={{ duration: 0.4 }}
         >
           <div id="blog-header" className="mb-11 md:mb-16 text-center">
-            <div className="inline-block px-4 py-1.5 mb-6 text-xs font-mono text-primary border border-primary/30 rounded-full bg-accent/10 backdrop-blur-sm tracking-wider uppercase">
+            <div className="chip mb-6 text-primary border border-primary/30 bg-accent/10 backdrop-blur-sm tracking-wider uppercase">
               ✱ Latest Insights
             </div>
             <h2 className="text-2.5xl sm:text-3.5xl md:text-5xl lg:text-6xl font-medium mb-6 tracking-tighter leading-[1.1] uppercase">

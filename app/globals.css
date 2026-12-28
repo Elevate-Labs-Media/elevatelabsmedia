@@ -54,6 +54,63 @@
 .t-body-sm { font-size: 0.875rem; line-height: 1.65; }   /* 14px */
 .t-body    { font-size: 1rem;     line-height: 1.7;  }   /* 16px */
 
+/* ---------------------------------------------------------------
+   Buttons. One confident primary, one quiet secondary — never two
+   competing boxes, and never full-bleed on a phone. Tight radius:
+   the capsule shape is what made every element read the same.
+   --------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition: background-color .35s cubic-bezier(.2,.7,.3,1),
+              color .35s cubic-bezier(.2,.7,.3,1),
+              border-color .35s cubic-bezier(.2,.7,.3,1),
+              transform .35s cubic-bezier(.2,.7,.3,1);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #0a0a0a;
+  padding: 0.9rem 1.5rem;
+  border-radius: 3px;
+}
+.btn-primary:hover { background: #ffffff; }
+
+/* Secondary is a link, not a box — it stops competing with the primary */
+.btn-quiet {
+  color: #ffffff;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0;
+}
+.btn-quiet:hover {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Small meta pills (categories, tags) get a restrained radius too */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 3px;
+  padding: 0.3rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 /* Fluid from 15px on a phone to 20px on a desktop */
 .t-lead {
   font-size: clamp(0.9375rem, 0.82rem + 0.5vw, 1.25rem);

@@ -120,19 +120,14 @@ export default function ServiceDetail({ service }: { service: Service }) {
           <div className="sd-cta mt-10 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/contact"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-semibold text-black
-                         shadow-[0_8px_30px_rgba(166,198,58,0.25)] transition-all duration-300 hover:scale-[1.03] hover:bg-white
-                         focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="group btn btn-primary"
             >
               Start your 5-day free trial
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
             <Link
               href="/work"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-7 py-4
-                         text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300
-                         hover:border-primary/50 hover:bg-white/[0.07]
-                         focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="btn btn-quiet"
             >
               See the work
             </Link>
@@ -275,9 +270,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
           <div className="sd-reveal mt-9">
             <Link
               href="/contact"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-4 text-sm font-semibold text-black
-                         shadow-[0_8px_30px_rgba(166,198,58,0.25)] transition-all duration-300 hover:scale-[1.03] hover:bg-white
-                         focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="group btn btn-primary"
             >
               Start your 5-day free trial
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

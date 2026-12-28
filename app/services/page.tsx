@@ -65,10 +65,7 @@ export default function ServicesPage() {
           </p>
           <Link
             href="/contact"
-            className="group mt-9 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-4
-                       text-sm font-semibold text-black shadow-[0_8px_30px_rgba(166,198,58,0.25)]
-                       transition-all duration-300 hover:scale-[1.03] hover:bg-white
-                       focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="group btn btn-primary"
           >
             Talk to us
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

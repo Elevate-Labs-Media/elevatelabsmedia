@@ -64,7 +64,7 @@ export default function BlogIndexPage() {
                            blur-3xl transition-all duration-500 group-hover:bg-primary/[0.14]"
               />
               <div className="relative flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.18em]">
-                <span className="rounded-full bg-primary px-3 py-1 font-bold text-black">
+                <span className="chip bg-primary font-bold text-black">
                   Featured
                 </span>
                 <span className="text-primary/90">{featured.category}</span>
