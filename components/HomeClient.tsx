@@ -15,6 +15,7 @@ import Work from "@/components/Work";
 import WhyUs from "@/components/WhyUs";
 import CTABand from "@/components/CTABand";
 import Footer from "@/components/Footer";
+import SectionCounter from "@/components/SectionCounter";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -36,13 +37,27 @@ export default function HomeClient() {
 
   return (
     <main ref={container} className="relative min-h-screen bg-[#111111]">
-      <Hero />
+      <SectionCounter />
+
+      <div data-section="Introduction">
+        <Hero />
+      </div>
       <Marquee />
-      <Services />
-      <Process />
-      <Work />
-      <WhyUs />
-      <CTABand />
+      <div data-section="Services">
+        <Services />
+      </div>
+      <div data-section="Process">
+        <Process />
+      </div>
+      <div data-section="Selected work">
+        <Work />
+      </div>
+      <div data-section="Why Elevate">
+        <WhyUs />
+      </div>
+      <div data-section="Start a project">
+        <CTABand />
+      </div>
       <Footer />
     </main>
   );

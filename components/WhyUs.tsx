@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import { Clapperboard, Timer, Sparkles, Globe2 } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,24 +9,28 @@ gsap.registerPlugin(ScrollTrigger);
 
 const REASONS = [
   {
-    icon: Clapperboard,
+    no: "01",
     title: "Everything under one roof",
-    body: "We plan it, shoot it, edit it and launch it ourselves. No freelance scramble, no production subcontractors, no three-week wait for a video.",
+    body: "We plan it, shoot it, edit it and launch it ourselves. No freelance scramble, no production subcontractors, no three-week wait on a video that should have taken three days.",
+    aside: "Strategy → shoot → edit → launch",
   },
   {
-    icon: Timer,
-    title: "A 5-day free trial",
-    body: "See real work before you commit a dirham. Five days, a defined scope, actual output — not a slide deck and a proposal.",
+    no: "02",
+    title: "Five days, free, before you commit",
+    body: "A defined scope and real output before a dirham changes hands. Not a slide deck and a proposal — the actual work, so you can judge the standard rather than the pitch.",
+    aside: "No contract until you have seen it",
   },
   {
-    icon: Sparkles,
-    title: "AI where it genuinely helps",
-    body: "Ad budget allocation, content ideation, audience targeting and visibility inside AI search tools like ChatGPT. Named uses, not a buzzword.",
+    no: "03",
+    title: "AI where it does real work",
+    body: "Ad budget allocation, content ideation, audience targeting, and visibility inside AI search tools like ChatGPT. Named uses with outcomes attached, not a badge on a homepage.",
+    aside: "Specific, not decorative",
   },
   {
-    icon: Globe2,
+    no: "04",
     title: "Abu Dhabi roots, global reach",
-    body: "We know this market and we build for the one beyond it, so your brand is ready the day you expand past the UAE.",
+    body: "We know how this market buys, and we build so the brand is ready the day it moves past the UAE. Local enough to understand it, built for more than it.",
+    aside: "Made here, built for further",
   },
 ];
 
@@ -36,19 +39,46 @@ export default function WhyUs() {
 
   useGSAP(
     () => {
-      gsap.utils.toArray<HTMLElement>(".why-card").forEach((card, i) => {
+      gsap.utils.toArray<HTMLElement>(".wu-rise").forEach((el) => {
         gsap.fromTo(
-          card,
-          { y: 40, autoAlpha: 0 },
+          el,
+          { yPercent: 110 },
+          {
+            yPercent: 0,
+            duration: 1,
+            ease: "power4.out",
+            scrollTrigger: { trigger: el, start: "top 92%" },
+          },
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>(".wu-block").forEach((block) => {
+        const num = block.querySelector(".wu-num");
+        gsap.fromTo(
+          block,
+          { y: 48, autoAlpha: 0 },
           {
             y: 0,
             autoAlpha: 1,
-            duration: 0.75,
-            delay: (i % 2) * 0.08,
+            duration: 0.85,
             ease: "power3.out",
-            scrollTrigger: { trigger: card, start: "top 88%" },
+            scrollTrigger: { trigger: block, start: "top 88%" },
           },
         );
+        if (num) {
+          gsap.fromTo(
+            num,
+            { x: -18, autoAlpha: 0 },
+            {
+              x: 0,
+              autoAlpha: 1,
+              duration: 1,
+              delay: 0.1,
+              ease: "power3.out",
+              scrollTrigger: { trigger: block, start: "top 88%" },
+            },
+          );
+        }
       });
     },
     { scope: container },
@@ -58,48 +88,44 @@ export default function WhyUs() {
     <section
       ref={container}
       id="why-us"
-      className="relative w-full overflow-hidden bg-[#0d0d0d] px-6 py-24 md:px-10 lg:py-32"
+      className="relative w-full bg-background px-6 py-28 md:px-10 lg:py-40"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-1/4 h-[420px] w-[420px] rounded-full bg-primary/[0.07] blur-[130px]"
-      />
-
-      <div className="relative mx-auto max-w-6xl">
-        <div className="mb-14 max-w-2xl">
-          <p className="mb-4 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gray-500">
-            <span className="h-px w-8 bg-primary/70" />
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-24 max-w-3xl">
+          <p className="t-label mb-6 flex items-center gap-4 text-faint">
+            <span className="h-px w-10 bg-primary" />
             Why Elevate Labs
           </p>
-          <h2 className="text-3xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
-            Four things most agencies here
-            <span className="text-primary"> cannot say.</span>
+          <h2 className="t-h2 text-white">
+            <span className="reveal-mask">
+              <span className="wu-rise block">Four things most agencies</span>
+            </span>
+            <span className="reveal-mask">
+              <span className="wu-rise block">here <span className="text-primary">cannot say.</span></span>
+            </span>
           </h2>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
-          {REASONS.map(({ icon: Icon, title, body }) => (
+        {/* Asymmetric editorial blocks — alternating offset, no boxes */}
+        <div className="space-y-20 lg:space-y-28">
+          {REASONS.map((r, i) => (
             <article
-              key={title}
-              className="why-card group relative overflow-hidden rounded-2xl border border-white/[0.08]
-                         bg-white/[0.02] p-7 transition-all duration-400
-                         hover:border-primary/35 hover:bg-white/[0.04] sm:p-9"
+              key={r.no}
+              className={`wu-block grid grid-cols-12 items-start gap-x-6 gap-y-5
+                          ${i % 2 === 1 ? "lg:pl-[22%]" : "lg:pr-[14%]"}`}
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-primary/0
-                           blur-3xl transition-all duration-500 group-hover:bg-primary/15"
-              />
-              <Icon
-                className="relative mb-6 h-7 w-7 text-primary transition-transform duration-400 group-hover:scale-110"
-                strokeWidth={1.6}
-              />
-              <h3 className="relative text-lg font-bold text-white sm:text-xl">
-                {title}
+              <span className="wu-num t-mono col-span-12 text-primary lg:col-span-1">
+                {r.no}
+              </span>
+
+              <h3 className="col-span-12 text-[1.75rem] font-semibold leading-[1.08] tracking-tight text-white sm:text-[2.25rem] lg:col-span-6 lg:text-[2.6rem]">
+                {r.title}
               </h3>
-              <p className="relative mt-3 text-[15px] leading-relaxed text-gray-400">
-                {body}
-              </p>
+
+              <div className="col-span-12 lg:col-span-5">
+                <p className="t-body text-muted">{r.body}</p>
+                <p className="t-label mt-5 text-faint">{r.aside}</p>
+              </div>
             </article>
           ))}
         </div>

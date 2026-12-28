@@ -11,61 +11,72 @@ const STEPS = [
   {
     no: "01",
     title: "Understand",
-    body: "We learn how your business actually makes money — who buys, what they pay, and where the revenue leaks. Before a single post is designed.",
+    body: "We learn how the business actually makes money — who buys, what they pay, where revenue leaks. Before a single post is designed.",
   },
   {
     no: "02",
     title: "Diagnose",
-    body: "We find the real gap. Sometimes it is reach. Often it is the offer, the landing page, or follow-up that never happens. We tell you which.",
+    body: "We find the real gap. Sometimes it is reach. More often it is the offer, the landing page, or a follow-up that never happens. We tell you which.",
   },
   {
     no: "03",
     title: "Build",
-    body: "Strategy, content calendar, creative and campaigns — planned, shot and edited in our own studio. One team, one roof, no hand-offs.",
+    body: "Strategy, calendar, creative and campaigns — planned, shot and edited in our own studio. One team, one roof, no hand-offs.",
   },
   {
     no: "04",
     title: "Launch",
-    body: "Campaigns go live across social, paid search and your website, with tracking wired in from day one so nothing runs blind.",
+    body: "Live across social, paid search and your site, with tracking wired in from day one so nothing ever runs blind.",
   },
   {
     no: "05",
     title: "Grow",
-    body: "We review what the numbers say every month, cut what is not working, and put the budget behind what is.",
+    body: "Every month we read what the numbers say, cut what is not working, and move the budget behind what is.",
   },
 ];
 
 export default function Process() {
   const container = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
-      gsap.fromTo(
-        ".process-line",
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          transformOrigin: "top center",
+      const el = track.current;
+      if (!el) return;
+
+      const mm = gsap.matchMedia();
+
+      // Desktop: pin the section and drive the steps sideways as you scroll
+      mm.add("(min-width: 1024px)", () => {
+        const distance = () => el.scrollWidth - window.innerWidth + 120;
+
+        const tween = gsap.to(el, {
+          x: () => -distance(),
           ease: "none",
           scrollTrigger: {
-            trigger: ".process-list",
-            start: "top 70%",
-            end: "bottom 80%",
-            scrub: 0.6,
+            trigger: container.current,
+            start: "top top",
+            end: () => `+=${distance()}`,
+            pin: true,
+            scrub: 0.8,
+            invalidateOnRefresh: true,
+            anticipatePin: 1,
           },
-        },
-      );
+        });
 
-      gsap.utils.toArray<HTMLElement>(".process-step").forEach((step) => {
+        return () => tween.kill();
+      });
+
+      // Any width: the heading still rises out of its mask
+      gsap.utils.toArray<HTMLElement>(".pr-rise").forEach((n) => {
         gsap.fromTo(
-          step,
-          { x: -28, autoAlpha: 0 },
+          n,
+          { yPercent: 110 },
           {
-            x: 0,
-            autoAlpha: 1,
-            duration: 0.8,
-            ease: "power3.out",
-            scrollTrigger: { trigger: step, start: "top 85%" },
+            yPercent: 0,
+            duration: 1,
+            ease: "power4.out",
+            scrollTrigger: { trigger: n, start: "top 92%" },
           },
         );
       });
@@ -77,48 +88,41 @@ export default function Process() {
     <section
       ref={container}
       id="process"
-      className="relative w-full bg-[#111111] px-6 py-24 md:px-10 lg:py-32"
+      className="relative w-full overflow-hidden bg-ink py-28 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:py-0"
     >
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-16 max-w-2xl">
-          <p className="mb-4 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gray-500">
-            <span className="h-px w-8 bg-primary/70" />
-            How we work
-          </p>
-          <h2 className="text-3xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
-            The Elevate Growth Path
-          </h2>
-          <p className="mt-5 text-base leading-relaxed text-gray-400">
-            Most agencies in Abu Dhabi will not show you how they work before
-            you sign. Here is ours, in full, in five steps.
-          </p>
-        </div>
+      <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
+        <p className="t-label mb-6 flex items-center gap-4 text-faint">
+          <span className="h-px w-10 bg-primary" />
+          How we work
+        </p>
+        <h2 className="t-h2 mb-16 max-w-2xl text-white lg:mb-20">
+          <span className="reveal-mask">
+            <span className="pr-rise block">The Elevate</span>
+          </span>
+          <span className="reveal-mask">
+            <span className="pr-rise block text-primary">Growth Path.</span>
+          </span>
+        </h2>
+      </div>
 
-        <div className="process-list relative pl-8 sm:pl-12">
-          {/* Progress rail that draws itself as you scroll */}
-          <div className="absolute left-0 top-2 h-full w-px bg-white/[0.08]" />
-          <div className="process-line absolute left-0 top-2 h-full w-px bg-primary" />
-
-          <ol className="space-y-12 sm:space-y-14">
-            {STEPS.map((step) => (
-              <li key={step.no} className="process-step relative">
-                <span className="absolute -left-8 top-1.5 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-primary shadow-[0_0_14px_rgba(166,198,58,0.8)] sm:-left-12" />
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-8">
-                  <span className="font-mono text-xs tracking-[0.2em] text-primary/80 sm:w-12">
-                    {step.no}
-                  </span>
-                  <div className="max-w-2xl">
-                    <h3 className="text-xl font-bold text-white sm:text-2xl">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2.5 text-[15px] leading-relaxed text-gray-400">
-                      {step.body}
-                    </p>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ol>
+      {/* Horizontal track — pinned and scrubbed on desktop, stacked on mobile */}
+      <div className="lg:overflow-hidden">
+        <div
+          ref={track}
+          className="flex flex-col gap-12 px-6 md:px-10 lg:w-max lg:flex-row lg:gap-0 lg:pl-[max(1.5rem,calc((100vw-72rem)/2+2.5rem))] lg:pr-32"
+        >
+          {STEPS.map((step) => (
+            <article
+              key={step.no}
+              className="relative shrink-0 border-t border-[var(--color-line)] pt-8 lg:w-[22rem] lg:border-l lg:border-t-0 lg:pl-10 lg:pr-12 lg:pt-0"
+            >
+              <span className="t-mono mb-6 block text-primary">{step.no}</span>
+              <h3 className="mb-4 text-[1.75rem] font-semibold leading-[1.1] tracking-tight text-white lg:text-[2.1rem]">
+                {step.title}
+              </h3>
+              <p className="t-body-sm max-w-xs text-muted">{step.body}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

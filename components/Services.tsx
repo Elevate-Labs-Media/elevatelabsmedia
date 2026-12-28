@@ -1,36 +1,62 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Share2, Clapperboard, Code2, Search, Sparkles, Boxes } from "lucide-react";
-import { SERVICES } from "@/lib/services";
-
-const ICONS = [Share2, Clapperboard, Search, Sparkles, Code2, Boxes];
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SERVICES } from "@/lib/services";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export default function Services() {
   const container = useRef<HTMLElement>(null);
+  const preview = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<number | null>(null);
 
   useGSAP(
     () => {
-      gsap.utils.toArray<HTMLElement>(".service-card").forEach((card, i) => {
+      // Masked line reveal — the heading rises out of its own clip box
+      gsap.utils.toArray<HTMLElement>(".sv-rise").forEach((el) => {
         gsap.fromTo(
-          card,
-          { y: 48, autoAlpha: 0 },
+          el,
+          { yPercent: 110 },
           {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.8,
-            delay: (i % 3) * 0.07,
-            ease: "power3.out",
-            scrollTrigger: { trigger: card, start: "top 88%" },
+            yPercent: 0,
+            duration: 1,
+            ease: "power4.out",
+            scrollTrigger: { trigger: el, start: "top 92%" },
           },
         );
       });
+
+      // Rows arrive as a sequence, not a grid of cards popping in
+      gsap.utils.toArray<HTMLElement>(".sv-row").forEach((row, i) => {
+        gsap.fromTo(
+          row,
+          { y: 34, autoAlpha: 0 },
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.7,
+            delay: i * 0.05,
+            ease: "power3.out",
+            scrollTrigger: { trigger: row, start: "top 94%" },
+          },
+        );
+      });
+
+      // Preview panel trails the cursor on desktop
+      const quickX = gsap.quickTo(preview.current, "x", { duration: 0.5, ease: "power3" });
+      const quickY = gsap.quickTo(preview.current, "y", { duration: 0.5, ease: "power3" });
+      const onMove = (e: MouseEvent) => {
+        quickX(e.clientX + 28);
+        quickY(e.clientY - 150);
+      };
+      window.addEventListener("mousemove", onMove);
+      return () => window.removeEventListener("mousemove", onMove);
     },
     { scope: container },
   );
@@ -38,82 +64,100 @@ export default function Services() {
   return (
     <section
       ref={container}
-      className="relative w-full bg-[#1a1a1a] px-6 py-24 md:px-10 lg:py-32"
+      id="services"
+      className="relative w-full scroll-mt-24 bg-ink px-6 py-28 md:px-10 lg:py-40"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <p className="mb-4 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gray-500">
-              <span className="h-px w-8 bg-primary/70" />
+        {/* Header */}
+        <div className="mb-20 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="t-label mb-6 flex items-center gap-4 text-faint">
+              <span className="h-px w-10 bg-primary" />
               What we do
+              <span className="text-primary">/ 06</span>
             </p>
-            <h2 className="text-3xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
-              One team for everything
-              <span className="text-primary"> your brand needs.</span>
+            <h2 className="t-h2 max-w-3xl text-white">
+              <span className="reveal-mask">
+                <span className="sv-rise block">One studio.</span>
+              </span>
+              <span className="reveal-mask">
+                <span className="sv-rise block text-primary">Six disciplines.</span>
+              </span>
             </h2>
           </div>
-          <p className="max-w-sm text-[15px] leading-relaxed text-gray-400">
-            Six disciplines, one studio in Abu Dhabi. Hire us for one of them or
-            hand us the whole thing.
+          <p className="t-body max-w-xs text-muted">
+            Hire us for one of them, or hand over the whole thing. The same team
+            does all of it, in Abu Dhabi.
           </p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((service, idx) => {
-            const Icon = ICONS[idx % ICONS.length];
-            const { no, title, slug, tagline, deliverables } = service;
-            return (
+        {/* Editorial rows — no cards, no icons, no boxes */}
+        <div className="rule">
+          {SERVICES.map((service, i) => (
             <Link
-              key={slug}
-              href={`/services/${slug}`}
-              className="service-card group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08]
-                         bg-white/[0.02] p-7 transition-all duration-400
-                         hover:-translate-y-1 hover:border-primary/40 hover:bg-white/[0.045]
-                         focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              key={service.slug}
+              href={`/services/${service.slug}`}
+              onMouseEnter={() => setActive(i)}
+              onMouseLeave={() => setActive(null)}
+              className="sv-row group relative flex items-baseline gap-6 border-b border-[var(--color-line)]
+                         py-8 transition-colors duration-500 sm:gap-10 lg:py-10"
             >
-              <div
+              {/* Accent wash that sweeps in from the left on hover */}
+              <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-20 -top-20 h-44 w-44 rounded-full bg-primary/0
-                           blur-3xl transition-all duration-500 group-hover:bg-primary/[0.18]"
+                className="pointer-events-none absolute inset-y-0 -left-6 -right-6 origin-left scale-x-0
+                           bg-gradient-to-r from-primary/[0.07] to-transparent transition-transform
+                           duration-600 ease-out group-hover:scale-x-100 md:-left-10 md:-right-10"
               />
 
-              <div className="relative mb-7 flex items-start justify-between">
-                <Icon
-                  className="h-7 w-7 text-primary transition-transform duration-400 group-hover:scale-110"
-                  strokeWidth={1.6}
-                />
-                <span className="font-mono text-[11px] tracking-[0.2em] text-gray-600">
-                  {no}
-                </span>
-              </div>
-
-              <h3 className="relative text-lg font-bold leading-snug text-white sm:text-xl">
-                {title}
-              </h3>
-              <p className="relative mt-3 flex-1 text-[14.5px] leading-relaxed text-gray-400">
-                {tagline}.
-              </p>
-
-              <div className="relative mt-6 flex flex-wrap gap-1.5">
-                {deliverables.slice(0, 2).map((d) => (
-                  <span
-                    key={d.title}
-                    className="rounded-full border border-white/[0.08] px-2.5 py-1 text-[11px] text-gray-500
-                               transition-colors duration-300 group-hover:border-primary/25 group-hover:text-gray-400"
-                  >
-                    {d.title}
-                  </span>
-                ))}
-              </div>
-
-              <span className="relative mt-7 inline-flex items-center gap-1.5 text-[13px] font-semibold text-white">
-                Explore service
-                <ArrowUpRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <span className="t-mono relative shrink-0 text-faint transition-colors duration-400 group-hover:text-primary">
+                {service.no}
               </span>
+
+              <span className="relative flex-1">
+                <span
+                  className="block text-[1.6rem] font-semibold leading-[1.1] tracking-tight text-white
+                             transition-transform duration-500 ease-out group-hover:translate-x-2
+                             sm:text-[2.1rem] lg:text-[2.6rem]"
+                >
+                  {service.title}
+                </span>
+              </span>
+
+              <span className="t-body-sm relative hidden max-w-[20rem] text-muted lg:block">
+                {service.tagline}
+              </span>
+
+              <ArrowUpRight
+                className="relative h-6 w-6 shrink-0 text-faint transition-all duration-500
+                           group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-primary"
+                strokeWidth={1.3}
+              />
             </Link>
-            );
-          })}
+          ))}
         </div>
+      </div>
+
+      {/* Cursor-following preview, desktop only */}
+      <div
+        ref={preview}
+        aria-hidden="true"
+        className={`pointer-events-none fixed left-0 top-0 z-30 hidden h-[260px] w-[200px] overflow-hidden
+                    rounded-sm border border-[var(--color-line)] transition-opacity duration-400 lg:block
+                    ${active !== null ? "opacity-100" : "opacity-0"}`}
+      >
+        {SERVICES.map((service, i) => (
+          <Image
+            key={service.slug}
+            src={service.images[0]}
+            alt=""
+            width={400}
+            height={520}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300
+                        ${active === i ? "opacity-100" : "opacity-0"}`}
+          />
+        ))}
+        <span className="absolute inset-0 bg-ink/35" />
       </div>
     </section>
   );
